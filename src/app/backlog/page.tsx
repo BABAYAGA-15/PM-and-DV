@@ -314,8 +314,8 @@ export default function BacklogPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-[80vh] flex flex-col items-center justify-center gap-3 text-slate-400">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
+      <div className="min-h-[80vh] flex flex-col items-center justify-center gap-3 text-zinc-400">
+        <Loader2 className="w-8 h-8 animate-spin text-indigo-400" />
         <p className="text-sm">Loading Agile Backlog...</p>
       </div>
     );
@@ -324,29 +324,29 @@ export default function BacklogPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-800/80">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
               <ListTodo className="w-6 h-6 text-indigo-400" />
               Agile Product Backlog & Sprint Planning
             </h1>
             <button
               onClick={fetchData}
               title="Refresh"
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 border border-transparent hover:border-zinc-800 transition-colors cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
             </button>
           </div>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-zinc-400 mt-1.5">
             Project Manager exclusive workspace: prioritize backlog stories, assign fixed deadlines, and plan sprint iterations.
           </p>
         </div>
 
         <button
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-600/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-[0_0_20px_rgba(99,102,241,0.25)] transition-all hover:scale-[1.01] active:scale-[0.98] cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           New Task
@@ -354,28 +354,28 @@ export default function BacklogPage() {
       </div>
 
       {/* Filter Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900/60 border border-slate-800 rounded-xl p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-[#111114]/90 backdrop-blur-md border border-zinc-800/80 rounded-xl p-4">
         <div className="flex flex-wrap items-center gap-3">
           {/* Search */}
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-2.5" />
             <input
               type="text"
               placeholder="Search backlog items..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 pr-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 w-52 sm:w-64"
+              className="pl-9 pr-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60 w-52 sm:w-64 transition-all"
             />
           </div>
 
           {/* Project Filter */}
           {projects.length > 0 && (
-            <div className="flex items-center gap-1.5 text-xs text-slate-400">
+            <div className="flex items-center gap-1.5 text-xs text-zinc-400">
               <span>Project:</span>
               <select
                 value={projectFilter}
                 onChange={(e) => setProjectFilter(e.target.value)}
-                className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 hover:border-zinc-700 text-xs text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 cursor-pointer"
               >
                 <option value="ALL">All Projects</option>
                 {projects.map((p) => (
@@ -388,12 +388,12 @@ export default function BacklogPage() {
           )}
 
           {/* Priority Filter */}
-          <div className="flex items-center gap-1.5 text-xs text-slate-400">
+          <div className="flex items-center gap-1.5 text-xs text-zinc-400">
             <span>Priority:</span>
             <select
               value={priorityFilter}
               onChange={(e) => setPriorityFilter(e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 hover:border-zinc-700 text-xs text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 cursor-pointer"
             >
               <option value="ALL">All Priorities</option>
               <option value="LOW">Low</option>
@@ -404,12 +404,12 @@ export default function BacklogPage() {
           </div>
 
           {/* Dynamic Assignee Filter */}
-          <div className="flex items-center gap-1.5 text-xs text-slate-400">
+          <div className="flex items-center gap-1.5 text-xs text-zinc-400">
             <span>Assignee:</span>
             <select
               value={assigneeFilter}
               onChange={(e) => setAssigneeFilter(e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 hover:border-zinc-700 text-xs text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 cursor-pointer"
             >
               <option value="ALL">All Assignees</option>
               {dynamicAssignees.map((dev) => (
@@ -423,37 +423,37 @@ export default function BacklogPage() {
         </div>
 
         {/* Quick summary badge */}
-        <div className="flex items-center gap-3 text-xs text-slate-400">
-          <span>Active Sprint: <strong className="text-emerald-400">{activeSprint ? activeSprint.name : "None"}</strong></span>
-          <span>•</span>
-          <span>Backlog: <strong className="text-sky-400">{unassignedBacklogTasks.length} tasks ({totalBacklogPoints} pts)</strong></span>
+        <div className="flex items-center gap-3 text-xs text-zinc-400">
+          <span>Active Sprint: <strong className="text-emerald-400 font-semibold">{activeSprint ? activeSprint.name : "None"}</strong></span>
+          <span className="text-zinc-700">•</span>
+          <span>Backlog: <strong className="text-indigo-400 font-mono tabular-nums">{unassignedBacklogTasks.length} tasks ({totalBacklogPoints} pts)</strong></span>
         </div>
       </div>
 
       {/* SECTION 1: Unassigned Product Backlog */}
-      <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden shadow-sm">
-        <div className="p-4 bg-slate-950/80 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div className="bg-[#111114]/90 backdrop-blur-md border border-zinc-800/80 rounded-xl overflow-hidden shadow-lg">
+        <div className="p-4 bg-zinc-950/70 border-b border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <span className="w-3 h-3 rounded-full bg-indigo-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-indigo-400 shadow-[0_0_8px_rgba(99,102,241,0.8)]" />
             <h2 className="text-base font-bold text-white tracking-tight">
               Unassigned Product Backlog
             </h2>
-            <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-mono">
+            <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/25 font-mono tabular-nums">
               {unassignedBacklogTasks.length} tasks
             </span>
-            <span className="text-xs text-slate-400 font-mono">
+            <span className="text-xs text-zinc-400 font-mono tabular-nums">
               ({totalBacklogPoints} pts)
             </span>
           </div>
 
-          <div className="text-xs text-slate-400">
+          <div className="text-xs text-zinc-400">
             Click <span className="text-indigo-300 font-medium">&quot;Move to Active Sprint&quot;</span> to promote to {activeSprint?.name.split(" - ")[0] || "Active Sprint"}
           </div>
         </div>
 
-        <div className="divide-y divide-slate-800/60">
+        <div className="divide-y divide-zinc-800/60">
           {unassignedBacklogTasks.length === 0 ? (
-            <div className="py-10 text-center text-slate-500 text-xs">
+            <div className="py-12 text-center text-zinc-500 text-xs">
               No unassigned backlog tasks matching filters. Click &quot;+ New Task&quot; to create one.
             </div>
           ) : (
@@ -463,52 +463,52 @@ export default function BacklogPage() {
               return (
                 <div
                   key={task.id}
-                  className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-slate-800/30 transition-all gap-4 ${
-                    task.isBlocked ? "bg-rose-950/10" : ""
+                  className={`p-5 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-zinc-900/70 transition-colors gap-4 ${
+                    task.isBlocked ? "bg-rose-950/15" : ""
                   }`}
                 >
-                  <div className="flex items-start sm:items-center gap-3">
+                  <div className="flex items-start sm:items-center gap-3 min-w-0">
                     <span
                       onClick={() => handleOpenDetail(task)}
-                      className="font-mono text-xs font-bold text-indigo-400 shrink-0 cursor-pointer hover:underline"
+                      className="font-mono text-xs font-semibold px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-indigo-400 shrink-0 cursor-pointer hover:border-indigo-500/40 transition-colors"
                       title="View Task Process & Standup Log"
                     >
                       {task.code}
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span
                           onClick={() => handleOpenDetail(task)}
-                          className="text-sm font-semibold text-white cursor-pointer hover:text-indigo-300 transition-colors"
+                          className="text-sm font-semibold text-zinc-100 cursor-pointer hover:text-indigo-300 transition-colors"
                           title="View Task Process & Standup Log"
                         >
                           {task.title}
                         </span>
                         {task.project?.name && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded bg-slate-800 text-indigo-300 border border-slate-700/80">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-md bg-zinc-900 text-indigo-300 border border-zinc-800">
                             <FolderKanban className="w-3 h-3 text-indigo-400 shrink-0" />
                             {task.project.name}
                           </span>
                         )}
                         <span
-                          className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
                             task.priority === "URGENT"
-                              ? "bg-rose-950 text-rose-300 border border-rose-500/30"
+                              ? "bg-rose-500/10 text-rose-300 border-rose-500/25"
                               : task.priority === "HIGH"
-                              ? "bg-amber-950 text-amber-300"
-                              : "bg-slate-800 text-slate-400"
+                              ? "bg-amber-500/10 text-amber-300 border-amber-500/25"
+                              : "bg-zinc-900 text-zinc-400 border-zinc-800"
                           }`}
                         >
                           {task.priority}
                         </span>
                         {task.isBlocked && (
-                          <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-medium">
+                          <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/25 font-medium">
                             <ShieldAlert className="w-3 h-3 text-rose-400" /> Blocked
                           </span>
                         )}
                       </div>
                       {task.description && (
-                        <p className="text-xs text-slate-400 line-clamp-1 mt-0.5">
+                        <p className="text-xs text-zinc-400 line-clamp-1 mt-1">
                           {task.description}
                         </p>
                       )}
@@ -528,12 +528,12 @@ export default function BacklogPage() {
                       return (
                         <div className="flex items-center gap-1.5 flex-wrap">
                           {timeStatus.assignedLabel && (
-                            <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">
+                            <span className="text-[10px] font-mono tabular-nums font-medium px-2 py-0.5 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800 whitespace-nowrap">
                               Assigned: {timeStatus.assignedLabel}
                             </span>
                           )}
                           <span
-                            className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded border ${timeStatus.badgeClasses}`}
+                            className={`inline-flex items-center gap-1 text-[10px] font-mono tabular-nums font-semibold px-2.5 py-0.5 rounded-full border whitespace-nowrap ${timeStatus.badgeClasses}`}
                             title={timeStatus.dueLabel ? `Fixed Deadline: ${timeStatus.dueLabel}` : "Manager-assigned deadline"}
                           >
                             <Clock className="w-3 h-3 shrink-0" />
@@ -544,12 +544,12 @@ export default function BacklogPage() {
                         </div>
                       );
                     })()}
-                    <span className="font-mono text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-medium">
+                    <span className="font-mono tabular-nums text-xs px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 font-medium whitespace-nowrap">
                       {task.storyPoints} pts
                     </span>
 
-                    <span className="text-xs text-slate-400 whitespace-nowrap">
-                      {task.assignee ? task.assignee : <span className="italic">Unassigned</span>}
+                    <span className="text-xs text-zinc-300 whitespace-nowrap">
+                      {task.assignee ? task.assignee : <span className="italic text-zinc-500">Unassigned</span>}
                     </span>
 
                     {/* Move to Active Sprint Button */}
@@ -558,7 +558,7 @@ export default function BacklogPage() {
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleMoveToActiveSprint(task.id)}
-                        className="px-3 py-1.5 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/40 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm active:scale-95"
+                        className="px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 text-xs font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap cursor-pointer"
                       >
                         <span>Move to Active Sprint (TODO)</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -570,7 +570,7 @@ export default function BacklogPage() {
                       type="button"
                       onClick={() => handleOpenDetail(task)}
                       title="View SDLC Process & Standup Log"
-                      className="p-1.5 rounded-md text-xs text-slate-500 hover:text-indigo-400 hover:bg-slate-800 transition-colors"
+                      className="p-1.5 rounded-md text-xs text-zinc-500 hover:text-indigo-400 hover:bg-zinc-800/80 transition-colors cursor-pointer"
                     >
                       <FileText className="w-4 h-4" />
                     </button>
@@ -581,10 +581,10 @@ export default function BacklogPage() {
                       disabled={isBusy}
                       onClick={() => handleToggleBlocked(task)}
                       title={task.isBlocked ? "Unblock Task" : "Block Task"}
-                      className={`p-1.5 rounded-md text-xs transition-colors ${
+                      className={`p-1.5 rounded-md text-xs transition-colors cursor-pointer ${
                         task.isBlocked
-                          ? "text-rose-400 bg-rose-500/10 border border-rose-500/30"
-                          : "text-slate-500 hover:text-slate-300 hover:bg-slate-800"
+                          ? "text-rose-400 bg-rose-500/10 border border-rose-500/25"
+                          : "text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/80"
                       }`}
                     >
                       {task.isBlocked ? (
@@ -600,7 +600,7 @@ export default function BacklogPage() {
                       disabled={isBusy}
                       onClick={() => handleDeleteTask(task.id)}
                       title="Delete task"
-                      className="p-1.5 rounded-md text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                      className="p-1.5 rounded-md text-zinc-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -614,7 +614,7 @@ export default function BacklogPage() {
 
       {/* SECTION 2: Sprints Groups */}
       <div className="space-y-4 pt-2">
-        <h2 className="text-lg font-bold text-white flex items-center gap-2">
+        <h2 className="text-lg font-bold tracking-tight text-white flex items-center gap-2">
           <Calendar className="w-5 h-5 text-indigo-400" />
           Sprint Iterations
         </h2>
@@ -626,38 +626,41 @@ export default function BacklogPage() {
           return (
             <div
               key={sprint.id}
-              className={`rounded-xl border overflow-hidden transition-all shadow-sm ${
+              className={`rounded-xl border overflow-hidden transition-all backdrop-blur-md ${
                 isActive
-                  ? "bg-slate-900/70 border-indigo-500/40"
-                  : "bg-slate-900/40 border-slate-800"
+                  ? "bg-[#111114]/90 border-indigo-500/35"
+                  : "bg-[#111114]/60 border-zinc-800/80"
               }`}
             >
               {/* Sprint Header */}
               <div
                 onClick={() => toggleSprintCollapse(sprint.id)}
-                className="p-4 bg-slate-950/60 cursor-pointer flex items-center justify-between select-none hover:bg-slate-950/80 transition-colors"
+                className="p-4 bg-zinc-950/60 cursor-pointer flex items-center justify-between select-none hover:bg-zinc-950/90 transition-colors"
               >
                 <div className="flex items-center gap-3">
                   <span
-                    className={`text-[10px] font-bold px-2.5 py-0.5 rounded uppercase tracking-wider ${
+                    className={`inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider border ${
                       isActive
-                        ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-                        : "bg-slate-800 text-slate-400"
+                        ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/25"
+                        : "bg-zinc-900 text-zinc-400 border-zinc-800"
                     }`}
                   >
+                    {isActive && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.8)]" />
+                    )}
                     {sprint.status}
                   </span>
-                  <h3 className="text-sm font-semibold text-white">
+                  <h3 className="text-sm font-semibold text-white tracking-tight">
                     {sprint.name}
                   </h3>
-                  <span className="text-xs text-slate-400 font-mono">
+                  <span className="text-xs text-zinc-400 font-mono tabular-nums">
                     ({sTasks.length} tasks • {donePoints}/{totalPoints} pts done)
                   </span>
                 </div>
 
                 <div className="flex items-center gap-3">
                   {/* Mini Progress Bar */}
-                  <div className="hidden sm:block w-32 bg-slate-800 h-2 rounded-full overflow-hidden">
+                  <div className="hidden sm:block w-32 bg-zinc-800 h-1.5 rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all ${
                         isActive ? "bg-indigo-500" : "bg-emerald-500"
@@ -670,7 +673,7 @@ export default function BacklogPage() {
 
                   <button
                     type="button"
-                    className="p-1 rounded text-slate-400 hover:text-white"
+                    className="p-1 rounded text-zinc-400 hover:text-white"
                   >
                     {isCollapsed ? (
                       <ChevronDown className="w-4 h-4" />
@@ -683,9 +686,9 @@ export default function BacklogPage() {
 
               {/* Sprint Tasks List */}
               {!isCollapsed && (
-                <div className="divide-y divide-slate-800/60 bg-slate-900/20">
+                <div className="divide-y divide-zinc-800/60 bg-zinc-950/20">
                   {sTasks.length === 0 ? (
-                    <div className="py-6 text-center text-slate-500 text-xs">
+                    <div className="py-6 text-center text-zinc-500 text-xs">
                       No tasks assigned to this sprint matching current filters.
                     </div>
                   ) : (
@@ -693,36 +696,47 @@ export default function BacklogPage() {
                       <div
                         key={task.id}
                         onClick={() => handleOpenDetail(task)}
-                        className="p-3.5 px-4 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-slate-800/40 transition-colors gap-3 cursor-pointer group"
+                        className="p-4 px-5 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-zinc-900/60 transition-colors gap-3 cursor-pointer group"
                       >
-                        <div className="flex items-center gap-3">
-                          <span className="font-mono text-xs text-indigo-400 font-medium group-hover:underline">
+                        <div className="flex items-center gap-3 flex-wrap">
+                          <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-indigo-400 font-medium group-hover:border-indigo-500/40 transition-colors">
                             {task.code}
                           </span>
-                          <span className="text-sm text-slate-200 font-medium group-hover:text-indigo-200 transition-colors">
+                          <span className="text-sm text-zinc-100 font-medium group-hover:text-indigo-200 transition-colors">
                             {task.title}
                           </span>
                           {task.project?.name && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-800 text-indigo-300 border border-slate-700/80">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-md bg-zinc-900 text-indigo-300 border border-zinc-800">
                               <FolderKanban className="w-2.5 h-2.5 text-indigo-400 shrink-0" />
                               {task.project.name}
                             </span>
                           )}
                           <span
-                            className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${
+                            className={`inline-flex items-center gap-1.5 text-[10px] px-2 py-0.5 rounded-full font-semibold border ${
                               task.status === "DONE"
-                                ? "bg-emerald-500/10 text-emerald-400"
+                                ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/25"
                                 : task.status === "IN_PROGRESS"
-                                ? "bg-sky-500/10 text-sky-400"
+                                ? "bg-indigo-500/10 text-indigo-300 border-indigo-500/25"
                                 : task.status === "IN_REVIEW"
-                                ? "bg-amber-500/10 text-amber-400"
-                                : "bg-slate-800 text-slate-300"
+                                ? "bg-amber-500/10 text-amber-300 border-amber-500/25"
+                                : "bg-zinc-900 text-zinc-300 border-zinc-800"
                             }`}
                           >
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full ${
+                                task.status === "DONE"
+                                  ? "bg-emerald-400"
+                                  : task.status === "IN_PROGRESS"
+                                  ? "bg-indigo-400"
+                                  : task.status === "IN_REVIEW"
+                                  ? "bg-amber-400"
+                                  : "bg-zinc-400"
+                              }`}
+                            />
                             {task.status}
                           </span>
                           {task.isBlocked && (
-                            <span className="text-[10px] text-rose-400 bg-rose-500/10 border border-rose-500/20 px-1 rounded flex items-center gap-1">
+                            <span className="text-[10px] text-rose-300 bg-rose-500/10 border border-rose-500/25 px-2 py-0.5 rounded-full flex items-center gap-1">
                               <ShieldAlert className="w-2.5 h-2.5" /> Blocked
                             </span>
                           )}
@@ -741,12 +755,12 @@ export default function BacklogPage() {
                             return (
                               <div className="flex items-center gap-1.5 flex-wrap">
                                 {timeStatus.assignedLabel && (
-                                  <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-800/80 text-slate-300 border border-slate-700/70">
+                                  <span className="text-[10px] font-mono tabular-nums font-medium px-2 py-0.5 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800 whitespace-nowrap">
                                     Assigned: {timeStatus.assignedLabel}
                                   </span>
                                 )}
                                 <span
-                                  className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded border ${timeStatus.badgeClasses}`}
+                                  className={`inline-flex items-center gap-1 text-[10px] font-mono tabular-nums font-semibold px-2.5 py-0.5 rounded-full border whitespace-nowrap ${timeStatus.badgeClasses}`}
                                   title={timeStatus.dueLabel ? `Fixed Deadline: ${timeStatus.dueLabel}` : "Manager-assigned deadline"}
                                 >
                                   <Clock className="w-3 h-3 shrink-0" />
@@ -757,10 +771,10 @@ export default function BacklogPage() {
                               </div>
                             );
                           })()}
-                          <span className="font-mono text-slate-400">
+                          <span className="font-mono tabular-nums text-zinc-300 whitespace-nowrap">
                             {task.storyPoints} pts
                           </span>
-                          <span className="text-slate-400">
+                          <span className="text-zinc-400 whitespace-nowrap">
                             {task.assignee ?? "—"}
                           </span>
                         </div>

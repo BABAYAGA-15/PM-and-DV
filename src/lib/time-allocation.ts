@@ -315,13 +315,13 @@ export function getDeadlineStatus(
     }
   }
 
-  let badgeClasses = "bg-indigo-500/10 text-indigo-300 border-indigo-500/30";
+  let badgeClasses = "bg-indigo-500/10 text-indigo-300 border-indigo-500/25";
   if (isSubmittedLate || isOverdue) {
-    badgeClasses = "bg-rose-500/15 text-rose-300 border-rose-500/40";
+    badgeClasses = "bg-rose-500/15 text-rose-300 border-rose-500/35";
   } else if (taskStatus === "DONE") {
-    badgeClasses = "bg-emerald-500/10 text-emerald-300 border-emerald-500/30";
+    badgeClasses = "bg-emerald-500/10 text-emerald-300 border-emerald-500/25";
   } else if (isUrgent) {
-    badgeClasses = "bg-amber-500/15 text-amber-300 border-amber-500/40";
+    badgeClasses = "bg-amber-500/15 text-amber-300 border-amber-500/35";
   }
 
   return {

@@ -30,7 +30,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full dark`}
     >
-      <body className="min-h-full flex flex-col bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+      <body className="min-h-full flex flex-col bg-[#09090B] text-zinc-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
         <RoleProvider>
           <AuthGate>
             <Navbar />

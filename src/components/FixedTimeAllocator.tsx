@@ -102,9 +102,9 @@ function DateTimeBlock({
   }
 
   return (
-    <div className="p-3 rounded-lg bg-slate-900/70 border border-slate-800/90 space-y-2.5">
+    <div className="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800/90 space-y-2.5">
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <label className="block text-[11px] font-semibold text-slate-200">
+        <label className="block text-[11px] font-semibold tracking-tight text-zinc-200">
           {label} <span className="text-rose-400">*</span>
         </label>
         <div className="flex items-center gap-2">
@@ -115,7 +115,7 @@ function DateTimeBlock({
             className="inline-flex items-center gap-1 text-[10px] font-semibold text-indigo-300 hover:text-white transition-colors cursor-pointer"
             title="Open full Month / Year / Day / Time calendar popup"
           >
-            <Calendar className="w-3 h-3 text-white" />
+            <Calendar className="w-3 h-3 text-indigo-300" />
             <span>Pick Date</span>
           </button>
         </div>
@@ -127,20 +127,20 @@ function DateTimeBlock({
         required
         value={value}
         onChange={(e) => onChangeValue(e.target.value)}
-        className={`w-full px-3 py-2 rounded-lg bg-slate-950 border text-xs text-white font-mono [color-scheme:dark] [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-100 focus:outline-none focus:ring-2 ${
+        className={`w-full px-3 py-2 rounded-lg bg-zinc-950 border text-xs text-zinc-100 font-mono tabular-nums [color-scheme:dark] [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-100 focus:outline-none focus:ring-2 ${
           hasError
             ? "border-rose-500/60 focus:ring-rose-500/30"
-            : "border-slate-800 focus:ring-indigo-500/50"
+            : "border-zinc-800 focus:ring-indigo-500/40 focus:border-indigo-500/60"
         }`}
       />
 
       <div className="grid grid-cols-4 gap-1.5">
         <div>
-          <label className="block text-[9px] text-slate-500 mb-0.5">Day (DD)</label>
+          <label className="block text-[9px] text-zinc-500 mb-0.5 uppercase tracking-wider">Day (DD)</label>
           <select
             value={selectedDay}
             onChange={(e) => updatePart({ day: parseInt(e.target.value, 10) })}
-            className="w-full px-1.5 py-1 rounded bg-slate-950 border border-slate-800 text-[11px] text-white font-mono focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+            className="w-full px-1.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-[11px] text-zinc-100 font-mono tabular-nums focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
           >
             {daysList.map((day) => (
               <option key={day} value={day}>
@@ -151,11 +151,11 @@ function DateTimeBlock({
         </div>
 
         <div>
-          <label className="block text-[9px] text-slate-500 mb-0.5">Month (MM)</label>
+          <label className="block text-[9px] text-zinc-500 mb-0.5 uppercase tracking-wider">Month (MM)</label>
           <select
             value={selectedMonth}
             onChange={(e) => updatePart({ month: parseInt(e.target.value, 10) })}
-            className="w-full px-1.5 py-1 rounded bg-slate-950 border border-slate-800 text-[11px] text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+            className="w-full px-1.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-[11px] text-zinc-100 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
           >
             {MONTH_NAMES.map((name, idx) => (
               <option key={name} value={idx}>
@@ -166,11 +166,11 @@ function DateTimeBlock({
         </div>
 
         <div>
-          <label className="block text-[9px] text-slate-500 mb-0.5">Year (YYYY)</label>
+          <label className="block text-[9px] text-zinc-500 mb-0.5 uppercase tracking-wider">Year (YYYY)</label>
           <select
             value={selectedYear}
             onChange={(e) => updatePart({ year: parseInt(e.target.value, 10) })}
-            className="w-full px-1.5 py-1 rounded bg-slate-950 border border-slate-800 text-[11px] text-white font-mono focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+            className="w-full px-1.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-[11px] text-zinc-100 font-mono tabular-nums focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
           >
             {yearOptions.map((yr) => (
               <option key={yr} value={yr}>
@@ -181,12 +181,12 @@ function DateTimeBlock({
         </div>
 
         <div>
-          <label className="block text-[9px] text-slate-500 mb-0.5">Time (HH:MM)</label>
+          <label className="block text-[9px] text-zinc-500 mb-0.5 uppercase tracking-wider">Time (HH:MM)</label>
           <input
             type="time"
             value={selectedTimeStr}
             onChange={(e) => updatePart({ time: e.target.value })}
-            className="w-full px-1.5 py-1 rounded bg-slate-950 border border-slate-800 text-[11px] text-white font-mono [color-scheme:dark] [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-100 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="w-full px-1.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-[11px] text-zinc-100 font-mono tabular-nums [color-scheme:dark] [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-100 focus:outline-none focus:ring-1 focus:ring-indigo-500"
           />
         </div>
       </div>
@@ -320,16 +320,16 @@ export function FixedTimeAllocator({
   ];
 
   return (
-    <div className="p-4 rounded-xl bg-slate-950/75 border border-indigo-500/30 space-y-3.5">
+    <div className="p-4 rounded-xl bg-zinc-950/80 border border-indigo-500/25 space-y-3.5">
       {showHeader && (
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-indigo-400" />
-            <span className="text-xs font-bold text-white uppercase tracking-wider">
+            <span className="text-xs font-bold text-zinc-100 uppercase tracking-wider">
               Fixed Time Allocation (Manager Only)
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+          <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/25">
             <Lock className="w-3 h-3" />
             Required
           </span>
@@ -347,7 +347,7 @@ export function FixedTimeAllocator({
           <button
             type="button"
             onClick={() => handleAssignedAtChange(toDateTimeLocalValue(new Date()))}
-            className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors cursor-pointer"
+            className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition-colors cursor-pointer"
             title="Reset Assigning Date to current time"
           >
             Now
@@ -357,7 +357,7 @@ export function FixedTimeAllocator({
 
       {/* Quick Presets (Calculated Relative to Assigning Date — No "No Limit") */}
       <div className="space-y-1.5">
-        <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+        <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
           Deadline Presets (From Assigning Date)
         </span>
         <div className="flex flex-wrap gap-1.5">
@@ -368,10 +368,10 @@ export function FixedTimeAllocator({
                 key={preset.label}
                 type="button"
                 onClick={() => applyHoursPreset(preset.hours)}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 rounded-md text-[11px] font-mono tabular-nums font-semibold border transition-colors cursor-pointer ${
                   isSelected
-                    ? "bg-indigo-600 text-white border-indigo-500"
-                    : "bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700"
+                    ? "bg-indigo-600 text-white border-indigo-500 shadow-sm"
+                    : "bg-zinc-900 text-zinc-300 border-zinc-800 hover:border-zinc-700"
                 }`}
               >
                 {preset.label}
@@ -383,7 +383,7 @@ export function FixedTimeAllocator({
               key={preset.label}
               type="button"
               onClick={() => applyMonthsPreset(preset.months)}
-              className="px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer bg-slate-900 text-indigo-300 border-indigo-500/30 hover:bg-indigo-500/15"
+              className="px-2.5 py-1 rounded-md text-[11px] font-mono tabular-nums font-semibold border transition-colors cursor-pointer bg-zinc-900 text-indigo-300 border-indigo-500/25 hover:bg-indigo-500/15"
             >
               {preset.label}
             </button>
@@ -401,7 +401,7 @@ export function FixedTimeAllocator({
       />
 
       {dueDate && isAssignedValid && isDueDateParsed && !isTimelineOrderValid && (
-        <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+        <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
           <span>Deadline Date must be strictly after Assigning Date.</span>
         </div>
@@ -409,12 +409,12 @@ export function FixedTimeAllocator({
 
       {/* Allocated Hours (Auto-computed from dueDate - assignedAt, manually adjustable) */}
       <div>
-        <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+        <label className="block text-[11px] font-semibold text-zinc-300 mb-1">
           Allocated Hours (Between Assigning &amp; Deadline Date){" "}
           <span className="text-rose-400">*</span>
         </label>
         <div className="relative">
-          <Clock className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Clock className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="number"
             required
@@ -423,10 +423,10 @@ export function FixedTimeAllocator({
             value={allocatedHours}
             onChange={(e) => handleAllocatedHoursManualInput(e.target.value)}
             placeholder="e.g. 24"
-            className={`w-full pl-8 pr-3 py-2 rounded-lg bg-slate-900 border text-xs text-white font-mono focus:outline-none focus:ring-2 ${
+            className={`w-full pl-8 pr-3 py-2 rounded-lg bg-zinc-900 border text-xs text-zinc-100 font-mono tabular-nums focus:outline-none focus:ring-2 ${
               allocatedHours !== "" && !isHoursValid
                 ? "border-rose-500/60 focus:ring-rose-500/30"
-                : "border-slate-800 focus:ring-indigo-500/50"
+                : "border-zinc-800 focus:ring-indigo-500/40 focus:border-indigo-500/60"
             }`}
           />
         </div>
@@ -435,7 +435,7 @@ export function FixedTimeAllocator({
         )}
       </div>
 
-      <p className="text-[11px] text-slate-400">{helperText}</p>
+      <p className="text-[11px] text-zinc-500">{helperText}</p>
     </div>
   );
 }

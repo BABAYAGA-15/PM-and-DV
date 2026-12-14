@@ -225,15 +225,15 @@ export function TaskModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
       <div
-        className="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-6 text-slate-100 relative max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-lg rounded-2xl bg-[#111114]/95 border border-zinc-800/90 shadow-2xl p-6 text-zinc-100 relative max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
           type="button"
         >
           <X className="w-5 h-5" />
@@ -241,17 +241,17 @@ export function TaskModal({
 
         {/* Modal Header */}
         <div className="mb-6">
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
+          <h2 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
             <Plus className="w-5 h-5 text-indigo-400" />
             Assign Task / Project
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-zinc-400 mt-1">
             Assign a developer to a project with a mandatory fixed deadline and time budget.
           </p>
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+          <div className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             {error}
           </div>
@@ -260,7 +260,7 @@ export function TaskModal({
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">
               Title <span className="text-rose-400">*</span>
             </label>
             <input
@@ -269,12 +269,12 @@ export function TaskModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Implement Webhook retry mechanism"
-              className="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60 transition-all"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">
               Description
             </label>
             <textarea
@@ -282,7 +282,7 @@ export function TaskModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Provide technical context, acceptance criteria, or deliverables..."
-              className="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all resize-none"
+              className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60 transition-all resize-none"
             />
           </div>
 
@@ -290,7 +290,7 @@ export function TaskModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <div className="flex items-center justify-between gap-2 mb-1.5">
-                <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-xs font-semibold text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
                   <FolderKanban className="w-3.5 h-3.5 text-indigo-400" />
                   <span>
                     Project <span className="text-rose-400">*</span>
@@ -332,7 +332,7 @@ export function TaskModal({
                       setSelectedProjectId(val);
                     }
                   }}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 cursor-pointer"
+                  className="w-full px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 cursor-pointer"
                 >
                   {projects.map((proj) => (
                     <option key={proj.id} value={proj.id}>
@@ -354,13 +354,13 @@ export function TaskModal({
                     setError(null);
                   }}
                   placeholder="Enter new project name..."
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-indigo-500/50 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                  className="w-full px-3 py-2 rounded-lg bg-zinc-950 border border-indigo-500/50 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
                 />
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">
                 Assignee
               </label>
               <input
@@ -369,14 +369,14 @@ export function TaskModal({
                 value={assignee}
                 onChange={(e) => setAssignee(e.target.value)}
                 placeholder="Select or type developer name..."
-                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
               />
               <datalist id={datalistId}>
                 {assigneeOptions.map((name) => (
                   <option key={name} value={name} />
                 ))}
               </datalist>
-              <p className="text-[10px] text-slate-500 mt-1">
+              <p className="text-[10px] text-zinc-500 mt-1">
                 Free-text or choose from team list.
               </p>
             </div>
@@ -385,13 +385,13 @@ export function TaskModal({
           {/* Status, Priority & Story Points */}
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">
                 Status
               </label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
               >
                 <option value="BACKLOG">Backlog</option>
                 <option value="TODO">To Do</option>
@@ -402,13 +402,13 @@ export function TaskModal({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">
                 Priority
               </label>
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
               >
                 <option value="LOW">Low</option>
                 <option value="MEDIUM">Medium</option>
@@ -418,7 +418,7 @@ export function TaskModal({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">
                 Story Points
               </label>
               <input
@@ -427,7 +427,7 @@ export function TaskModal({
                 max={40}
                 value={storyPoints}
                 onChange={(e) => setStoryPoints(parseInt(e.target.value, 10) || 0)}
-                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
               />
             </div>
           </div>
@@ -448,12 +448,12 @@ export function TaskModal({
           )}
 
           <div className="pt-2 flex items-center">
-            <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-300 select-none">
+            <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-zinc-300 select-none">
               <input
                 type="checkbox"
                 checked={isBlocked}
                 onChange={(e) => setIsBlocked(e.target.checked)}
-                className="w-4 h-4 rounded bg-slate-950 border-slate-700 text-rose-500 focus:ring-rose-500/40"
+                className="w-4 h-4 rounded bg-zinc-950 border-zinc-700 text-rose-500 focus:ring-rose-500/40"
               />
               <span className={isBlocked ? "text-rose-400 font-semibold" : ""}>
                 Mark as Blocked (requires impediment resolution)
@@ -462,12 +462,12 @@ export function TaskModal({
           </div>
 
           {/* Actions */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-800">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-lg text-sm font-medium text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
             >
               Cancel
             </button>
@@ -481,7 +481,7 @@ export function TaskModal({
                 !isHoursValid ||
                 !title.trim()
               }
-              className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2 shadow-lg shadow-indigo-600/20 cursor-pointer"
+              className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2 shadow-[0_0_20px_rgba(99,102,241,0.25)] cursor-pointer"
             >
               {isSubmitting ? (
                 <>

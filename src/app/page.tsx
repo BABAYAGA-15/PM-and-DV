@@ -476,9 +476,9 @@ export default function DashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-[80vh] flex flex-col items-center justify-center gap-3 text-slate-400">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
-        <p className="text-sm">Loading DevPulse Agile analytics...</p>
+      <div className="min-h-[80vh] flex flex-col items-center justify-center gap-3 text-zinc-400">
+        <Loader2 className="w-7 h-7 animate-spin text-indigo-500" />
+        <p className="text-xs font-mono tracking-wide">Loading DevPulse Workspace...</p>
       </div>
     );
   }
@@ -492,66 +492,69 @@ export default function DashboardPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Role State Banner */}
       {isManager ? (
-        <div className="bg-indigo-950/40 border border-indigo-500/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
-          <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shrink-0">
+        <div className="relative overflow-hidden bg-[#111114]/80 backdrop-blur-md border border-zinc-800/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
+          <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/60 to-transparent" />
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/25 shrink-0">
               <Briefcase className="w-4 h-4" />
             </div>
             <div>
-              <span className="font-bold text-white text-sm block">
-                Project Manager Mode — Full Sprint Planning, Resource Allocation & Governance Access
+              <span className="font-semibold text-white text-sm tracking-tight block">
+                Project Manager Workspace — Full Governance &amp; Fixed Time Control
               </span>
-              <span className="text-slate-400 text-xs">
-                Administrative controls enabled: Task creation, member reassignment, sprint evaluation reports, and sign-offs.
+              <span className="text-zinc-400 text-xs">
+                Assign tasks to projects, enforce mandatory deadlines, and verify developer proof-of-work links.
               </span>
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <span className="px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[11px] font-mono">
-              Governance: IN_REVIEW gate enforced
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/25 text-[11px] font-mono">
+              <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 shadow-[0_0_8px_rgba(99,102,241,0.8)]" />
+              IN_REVIEW Gate Active
             </span>
           </div>
         </div>
       ) : (
-        <div className="bg-emerald-950/30 border border-emerald-500/30 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs shadow-sm">
-          <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">
+        <div className="relative overflow-hidden bg-[#111114]/80 backdrop-blur-md border border-zinc-800/80 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs shadow-sm">
+          <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent" />
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 shrink-0">
               <Code2 className="w-4 h-4" />
             </div>
             <div>
-              <span className="font-bold text-white text-sm block">
-                Developer Workspace — Isolated Execution Session
+              <span className="font-semibold text-white text-sm tracking-tight block">
+                Developer Execution Workspace — Isolated Session
               </span>
-              <span className="text-slate-400 text-xs">
-                Authenticated session strictly isolated to your assigned sprint items and daily standup log.
+              <span className="text-zinc-400 text-xs">
+                Scoped exclusively to your assigned tasks, countdown deadlines, and GitHub + Live Demo submissions.
               </span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setIsPasswordModalOpen(true)}
-              className="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
+              className="px-3 py-1.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/25 text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer"
               title="Change your developer password"
             >
               <KeyRound className="w-3.5 h-3.5 text-emerald-400" />
               <span>Change Password</span>
             </button>
 
-            <div className="flex items-center gap-3 bg-slate-900 border border-emerald-500/30 rounded-lg px-3 py-1.5">
-              <div className="flex items-center gap-1.5 text-xs text-slate-300">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Logged in as:</span>
+            <div className="flex items-center gap-2.5 bg-zinc-950/90 border border-zinc-800 rounded-full px-3 py-1">
+              <div className="flex items-center gap-1.5 text-xs text-zinc-300">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.7)]" />
+                <span className="text-zinc-400">Signed in:</span>
                 <strong className="text-emerald-300 font-semibold">{loggedInDeveloper}</strong>
               </div>
               <button
                 type="button"
                 onClick={logoutDeveloper}
-                className="px-2.5 py-1 rounded bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 border border-slate-700/60 hover:border-rose-500/30 text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer"
+                className="px-2.5 py-0.5 rounded-full bg-zinc-900 hover:bg-rose-500/15 text-zinc-300 hover:text-rose-300 border border-zinc-800 hover:border-rose-500/30 text-[11px] font-medium flex items-center gap-1 transition-all cursor-pointer"
                 title="Sign out of developer session"
               >
-                <LogOut className="w-3.5 h-3.5 text-rose-400" />
+                <LogOut className="w-3 h-3 text-rose-400" />
                 <span>Logout</span>
               </button>
             </div>
@@ -560,84 +563,94 @@ export default function DashboardPage() {
       )}
 
       {/* Top Header & Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-800/80">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-white">Engineering Analytics & SEPM Dashboard</h1>
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-2xl font-bold tracking-tight text-white">
+              Engineering Analytics &amp; SEPM Dashboard
+            </h1>
             <button
               onClick={fetchData}
               title="Refresh Data"
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 border border-transparent hover:border-zinc-800 transition-colors cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
             </button>
           </div>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-zinc-400 mt-1">
             Real-time task governance, fixed-deadline tracking, and proof-of-work verification.
           </p>
         </div>
 
         <div className="flex items-center gap-2.5">
-          {/* PM Mode Actions */}
           {isManager ? (
             <>
               <button
                 type="button"
                 onClick={() => setIsTeamAccessModalOpen(true)}
-                className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-200 bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 shadow-sm transition-all cursor-pointer"
                 title="Manage team credentials, reset developer passwords, and review recovery hints"
               >
-                <Users className="w-4 h-4 text-emerald-400" />
+                <Users className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Team Access</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsReportModalOpen(true)}
-                className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-200 bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 shadow-sm transition-all cursor-pointer"
               >
-                <FileSpreadsheet className="w-4 h-4 text-indigo-400" />
+                <FileSpreadsheet className="w-3.5 h-3.5 text-indigo-400" />
                 <span>Sprint Report</span>
               </button>
 
               <button
                 onClick={() => setIsModalOpen(true)}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-600/20 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-600/20 transition-all active:scale-[0.98] cursor-pointer"
               >
-                <Plus className="w-4 h-4" />
+                <Plus className="w-3.5 h-3.5" />
                 <span>Assign Task</span>
               </button>
             </>
           ) : (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-900/80 border border-zinc-800 text-xs">
               <UserCheck className="w-4 h-4 text-emerald-400" />
-              <span className="text-slate-400">Assigned:</span>
-              <span className="font-bold text-white font-mono">{myTasksCount} tasks ({myTotalPoints} pts)</span>
+              <span className="text-zinc-400">Assigned:</span>
+              <span className="font-semibold text-white font-mono tabular-nums">
+                {myTasksCount} tasks ({myTotalPoints} pts)
+              </span>
             </div>
           )}
         </div>
       </div>
 
-      {/* Top 4 Essential Operational Cards */}
+      {/* Top 4 Essential KPI Summary Cards */}
       {isManager ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* PM Card 1: Total Team Tasks */}
-          <div className="bg-slate-900/60 border border-indigo-500/30 rounded-xl p-5 flex flex-col justify-between">
+          <div className="relative overflow-hidden bg-[#111114]/90 backdrop-blur-md border border-zinc-800/80 hover:border-zinc-700 transition-colors rounded-2xl p-5 flex flex-col justify-between">
+            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/70 to-transparent" />
             <div>
-              <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">
-                <span>Total Team Tasks</span>
-                <ListChecks className="w-4 h-4 text-indigo-400" />
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Total Team Tasks
+                </span>
+                <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                  <ListChecks className="w-4 h-4 text-indigo-400" />
+                </div>
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-bold text-white font-mono">{pmTotalTasksCount}</span>
-                <span className="text-slate-400 text-xs font-medium">workspace items</span>
+                <span className="text-3xl font-bold text-white tracking-tight tabular-nums">
+                  {pmTotalTasksCount}
+                </span>
+                <span className="text-zinc-500 text-xs font-medium">workspace items</span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">
-                <strong className="text-sky-400">{pmActiveTasksCount}</strong> active •{" "}
-                <strong className="text-emerald-400">{pmDoneTasksCount}</strong> completed
+              <p className="text-xs text-zinc-400 mt-1.5 tabular-nums">
+                <strong className="text-sky-400 font-semibold">{pmActiveTasksCount}</strong> active •{" "}
+                <strong className="text-emerald-400 font-semibold">{pmDoneTasksCount}</strong> completed
               </p>
             </div>
-            <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden mt-4">
+            <div className="w-full bg-zinc-800/80 h-1.5 rounded-full overflow-hidden mt-4">
               <div
                 className="bg-indigo-500 h-full rounded-full transition-all duration-500"
                 style={{
@@ -648,45 +661,60 @@ export default function DashboardPage() {
           </div>
 
           {/* PM Card 2: Pending PM Verification */}
-          <div className="bg-slate-900/60 border border-amber-500/30 rounded-xl p-5 flex flex-col justify-between">
+          <div className="relative overflow-hidden bg-[#111114]/90 backdrop-blur-md border border-zinc-800/80 hover:border-zinc-700 transition-colors rounded-2xl p-5 flex flex-col justify-between">
+            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-amber-500/70 to-transparent" />
             <div>
-              <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">
-                <span>Pending PM Verification</span>
-                <ClipboardCheck className="w-4 h-4 text-amber-400" />
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Pending PM Verification
+                </span>
+                <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
+                  <ClipboardCheck className="w-4 h-4 text-amber-400" />
+                </div>
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-bold text-amber-400 font-mono">
+                <span className="text-3xl font-bold text-amber-400 tracking-tight tabular-nums">
                   {pmPendingVerificationCount}
                 </span>
-                <span className="text-slate-400 text-xs font-medium">awaiting review</span>
+                <span className="text-zinc-500 text-xs font-medium">awaiting review</span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-zinc-400 mt-1.5 tabular-nums">
                 {pmVerifiedCount} completed task{pmVerifiedCount === 1 ? "" : "s"} verified
               </p>
             </div>
-            <div className="flex items-center gap-2 mt-4 text-xs">
+            <div className="flex items-center gap-2 mt-4 text-[11px]">
               <span
-                className={`px-2 py-0.5 rounded border font-medium ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-medium ${
                   pmPendingVerificationCount > 0
-                    ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                    ? "bg-amber-500/10 text-amber-300 border-amber-500/25"
                     : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                 }`}
               >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    pmPendingVerificationCount > 0 ? "bg-amber-400" : "bg-emerald-400"
+                  }`}
+                />
                 {pmPendingVerificationCount > 0 ? "Proof Review Required" : "All Proofs Verified"}
               </span>
             </div>
           </div>
 
           {/* PM Card 3: Overdue / At-Risk Tasks */}
-          <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+          <div className="relative overflow-hidden bg-[#111114]/90 backdrop-blur-md border border-zinc-800/80 hover:border-zinc-700 transition-colors rounded-2xl p-5 flex flex-col justify-between">
+            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-rose-500/60 to-transparent" />
             <div>
-              <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">
-                <span>Overdue / At-Risk Tasks</span>
-                <AlertTriangle className="w-4 h-4 text-amber-400" />
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Overdue / At-Risk
+                </span>
+                <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
+                  <AlertTriangle className="w-4 h-4 text-amber-400" />
+                </div>
               </div>
               <div className="flex items-baseline gap-2">
                 <span
-                  className={`text-3xl font-bold font-mono ${
+                  className={`text-3xl font-bold tracking-tight tabular-nums ${
                     pmOverdueCount > 0
                       ? "text-rose-400"
                       : pmDueSoonCount > 0
@@ -696,40 +724,52 @@ export default function DashboardPage() {
                 >
                   {pmAtRiskCount}
                 </span>
-                <span className="text-slate-400 text-xs font-medium">tasks at risk</span>
+                <span className="text-zinc-500 text-xs font-medium">tasks at risk</span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">
-                <strong className="text-rose-400">{pmOverdueCount}</strong> overdue •{" "}
-                <strong className="text-amber-400">{pmDueSoonCount}</strong> due within 24h
+              <p className="text-xs text-zinc-400 mt-1.5 tabular-nums">
+                <strong className="text-rose-400 font-semibold">{pmOverdueCount}</strong> overdue •{" "}
+                <strong className="text-amber-400 font-semibold">{pmDueSoonCount}</strong> due ≤ 24h
               </p>
             </div>
-            <div className="flex items-center gap-2 mt-4 text-xs">
-              <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-medium">
+            <div className="flex items-center gap-2 mt-4 text-[11px]">
+              <span className="px-2.5 py-0.5 rounded-full bg-zinc-900 text-zinc-300 border border-zinc-800 font-medium">
                 Fixed Deadline Watch
               </span>
             </div>
           </div>
 
           {/* PM Card 4: Team Blocked Tasks */}
-          <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+          <div className="relative overflow-hidden bg-[#111114]/90 backdrop-blur-md border border-zinc-800/80 hover:border-zinc-700 transition-colors rounded-2xl p-5 flex flex-col justify-between">
+            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-rose-500/70 to-transparent" />
             <div>
-              <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">
-                <span>Team Blocked Tasks</span>
-                <ShieldAlert className="w-4 h-4 text-rose-400" />
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Team Blocked Tasks
+                </span>
+                <div className="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center">
+                  <ShieldAlert className="w-4 h-4 text-rose-400" />
+                </div>
               </div>
-              <div className="text-3xl font-bold text-rose-400 font-mono">{pmBlockedCount}</div>
-              <p className="text-xs text-slate-400 mt-1">
+              <div className="text-3xl font-bold text-rose-400 tracking-tight tabular-nums">
+                {pmBlockedCount}
+              </div>
+              <p className="text-xs text-zinc-400 mt-1.5">
                 {pmBlockedCount > 0 ? "Requires immediate unblock" : "No active team blockers"}
               </p>
             </div>
-            <div className="flex items-center gap-2 mt-4 text-xs">
+            <div className="flex items-center gap-2 mt-4 text-[11px]">
               <span
-                className={`px-2 py-0.5 rounded border font-medium ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-medium ${
                   pmBlockedCount > 0
-                    ? "bg-rose-500/15 text-rose-300 border-rose-500/30"
+                    ? "bg-rose-500/10 text-rose-300 border-rose-500/25"
                     : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                 }`}
               >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    pmBlockedCount > 0 ? "bg-rose-400" : "bg-emerald-400"
+                  }`}
+                />
                 {pmBlockedCount > 0 ? "Impediment Alert" : "Flow Clear"}
               </span>
             </div>
@@ -738,23 +778,30 @@ export default function DashboardPage() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Developer Card 1: My Active Workload */}
-          <div className="bg-slate-900/60 border border-emerald-500/30 rounded-xl p-5 flex flex-col justify-between">
+          <div className="relative overflow-hidden bg-[#111114]/90 backdrop-blur-md border border-zinc-800/80 hover:border-zinc-700 transition-colors rounded-2xl p-5 flex flex-col justify-between">
+            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-500/70 to-transparent" />
             <div>
-              <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">
-                <span>My Active Workload</span>
-                <UserCheck className="w-4 h-4 text-emerald-400" />
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  My Active Workload
+                </span>
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+                  <UserCheck className="w-4 h-4 text-emerald-400" />
+                </div>
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-bold text-emerald-400 font-mono">
+                <span className="text-3xl font-bold text-emerald-400 tracking-tight tabular-nums">
                   {myCompletedPoints}
                 </span>
-                <span className="text-slate-500 text-sm font-mono">/ {myTotalPoints} pts</span>
+                <span className="text-zinc-500 text-sm font-mono tabular-nums">
+                  / {myTotalPoints} pts
+                </span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-zinc-400 mt-1.5 tabular-nums">
                 {myTasksCount} task{myTasksCount === 1 ? "" : "s"} assigned to {activeDeveloper}
               </p>
             </div>
-            <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden mt-4">
+            <div className="w-full bg-zinc-800/80 h-1.5 rounded-full overflow-hidden mt-4">
               <div
                 className="bg-emerald-500 h-full rounded-full transition-all"
                 style={{
@@ -765,15 +812,20 @@ export default function DashboardPage() {
           </div>
 
           {/* Developer Card 2: Urgent / Due Soon */}
-          <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+          <div className="relative overflow-hidden bg-[#111114]/90 backdrop-blur-md border border-zinc-800/80 hover:border-zinc-700 transition-colors rounded-2xl p-5 flex flex-col justify-between">
+            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-amber-500/70 to-transparent" />
             <div>
-              <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">
-                <span>Urgent / Due Soon</span>
-                <Clock className="w-4 h-4 text-amber-400" />
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Urgent / Due Soon
+                </span>
+                <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
+                  <Clock className="w-4 h-4 text-amber-400" />
+                </div>
               </div>
               <div className="flex items-baseline gap-2">
                 <span
-                  className={`text-3xl font-bold font-mono ${
+                  className={`text-3xl font-bold tracking-tight tabular-nums ${
                     myOverdueCount > 0
                       ? "text-rose-400"
                       : myDueSoonCount > 0
@@ -783,74 +835,100 @@ export default function DashboardPage() {
                 >
                   {myUrgentDueCount}
                 </span>
-                <span className="text-slate-400 text-xs font-medium">due &le; 24h / overdue</span>
+                <span className="text-zinc-500 text-xs font-medium">due ≤ 24h / overdue</span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">
-                <strong className="text-rose-400">{myOverdueCount}</strong> overdue •{" "}
-                <strong className="text-amber-400">{myDueSoonCount}</strong> due within 24h
+              <p className="text-xs text-zinc-400 mt-1.5 tabular-nums">
+                <strong className="text-rose-400 font-semibold">{myOverdueCount}</strong> overdue •{" "}
+                <strong className="text-amber-400 font-semibold">{myDueSoonCount}</strong> due ≤ 24h
               </p>
             </div>
-            <div className="flex items-center gap-2 mt-4 text-xs">
+            <div className="flex items-center gap-2 mt-4 text-[11px]">
               <span
-                className={`px-2 py-0.5 rounded border font-medium ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-medium ${
                   myOverdueCount > 0
-                    ? "bg-rose-500/15 text-rose-300 border-rose-500/30"
+                    ? "bg-rose-500/10 text-rose-300 border-rose-500/25"
                     : myDueSoonCount > 0
-                    ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                    ? "bg-amber-500/10 text-amber-300 border-amber-500/25"
                     : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                 }`}
               >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    myOverdueCount > 0
+                      ? "bg-rose-400"
+                      : myDueSoonCount > 0
+                      ? "bg-amber-400"
+                      : "bg-emerald-400"
+                  }`}
+                />
                 {myUrgentDueCount > 0 ? "PM Deadline Alert" : "On Schedule"}
               </span>
             </div>
           </div>
 
           {/* Developer Card 3: My Blocked Tasks */}
-          <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+          <div className="relative overflow-hidden bg-[#111114]/90 backdrop-blur-md border border-zinc-800/80 hover:border-zinc-700 transition-colors rounded-2xl p-5 flex flex-col justify-between">
+            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-rose-500/70 to-transparent" />
             <div>
-              <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">
-                <span>My Blocked Tasks</span>
-                <ShieldAlert className="w-4 h-4 text-rose-400" />
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  My Blocked Tasks
+                </span>
+                <div className="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center">
+                  <ShieldAlert className="w-4 h-4 text-rose-400" />
+                </div>
               </div>
-              <div className="text-3xl font-bold text-rose-400 font-mono">{myBlockedCount}</div>
-              <p className="text-xs text-slate-400 mt-1">
+              <div className="text-3xl font-bold text-rose-400 tracking-tight tabular-nums">
+                {myBlockedCount}
+              </div>
+              <p className="text-xs text-zinc-400 mt-1.5">
                 {myBlockedCount > 0 ? "Flagged for PM attention" : "No blocked tasks"}
               </p>
             </div>
-            <div className="flex items-center gap-2 mt-4 text-xs">
+            <div className="flex items-center gap-2 mt-4 text-[11px]">
               <span
-                className={`px-2 py-0.5 rounded border font-medium ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-medium ${
                   myBlockedCount > 0
-                    ? "bg-rose-500/15 text-rose-300 border-rose-500/30"
+                    ? "bg-rose-500/10 text-rose-300 border-rose-500/25"
                     : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                 }`}
               >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    myBlockedCount > 0 ? "bg-rose-400" : "bg-emerald-400"
+                  }`}
+                />
                 {myBlockedCount > 0 ? "Action Needed" : "Unblocked"}
               </span>
             </div>
           </div>
 
           {/* Developer Card 4: Proof-of-Work Status */}
-          <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+          <div className="relative overflow-hidden bg-[#111114]/90 backdrop-blur-md border border-zinc-800/80 hover:border-zinc-700 transition-colors rounded-2xl p-5 flex flex-col justify-between">
+            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-sky-500/70 to-transparent" />
             <div>
-              <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">
-                <span>Proof-of-Work Status</span>
-                <ClipboardCheck className="w-4 h-4 text-sky-400" />
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Proof-of-Work Status
+                </span>
+                <div className="w-8 h-8 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center">
+                  <ClipboardCheck className="w-4 h-4 text-sky-400" />
+                </div>
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-bold text-emerald-400 font-mono">
+                <span className="text-3xl font-bold text-emerald-400 tracking-tight tabular-nums">
                   {myVerifiedCount}
                 </span>
-                <span className="text-slate-400 text-xs font-medium">
+                <span className="text-zinc-400 text-xs font-medium tabular-nums">
                   Verified / <strong className="text-amber-300 font-mono">{myPendingReviewCount}</strong> Pending
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">
-                Git Repo &amp; Live Demo verification state
+              <p className="text-xs text-zinc-400 mt-1.5">
+                GitHub Repo &amp; Live Demo verification
               </p>
             </div>
-            <div className="flex items-center gap-2 mt-4 text-xs">
-              <span className="px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20 font-medium">
+            <div className="flex items-center gap-2 mt-4 text-[11px]">
+              <span className="px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 font-medium tabular-nums">
                 {myVerifiedCount + myPendingReviewCount} Total Completed
               </span>
             </div>
@@ -859,35 +937,38 @@ export default function DashboardPage() {
       )}
 
       {/* Interactive Task Management Section */}
-      <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-6 space-y-4">
+      <div className="bg-[#111114]/85 backdrop-blur-md border border-zinc-800/80 rounded-2xl p-6 space-y-5 shadow-sm">
         {/* Table Controls */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2.5">
             <Layers className="w-5 h-5 text-indigo-400" />
-            <h2 className="text-lg font-semibold text-white">Task Management & Live DB Sync</h2>
+            <h2 className="text-lg font-semibold tracking-tight text-white">
+              Task Management &amp; Live DB Sync
+            </h2>
             {isDeveloper ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium">
                 <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
                 <span>
-                  Showing tasks assigned exclusively to{" "}
-                  <strong className="text-white">{loggedInDeveloper}</strong> ({filteredTasks.length} tasks)
+                  Assigned exclusively to <strong className="text-white">{loggedInDeveloper}</strong> ({filteredTasks.length})
                 </span>
               </span>
             ) : (
-              <span className="text-xs text-slate-400 font-medium">({filteredTasks.length} tasks)</span>
+              <span className="text-xs text-zinc-400 font-mono tabular-nums">
+                ({filteredTasks.length} tasks)
+              </span>
             )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Search */}
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2.5" />
+              <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-2.5" />
               <input
                 type="text"
                 placeholder="Search code, title, assignee..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 pr-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 w-48 sm:w-56"
+                className="pl-8 pr-3 py-1.5 rounded-lg bg-zinc-950/90 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 w-48 sm:w-56"
               />
             </div>
 
@@ -895,7 +976,7 @@ export default function DashboardPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg bg-zinc-950/90 border border-zinc-800 text-xs text-zinc-300 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
             >
               <option value="ALL">All Statuses</option>
               {isManager && <option value="BACKLOG">Backlog</option>}
@@ -910,7 +991,7 @@ export default function DashboardPage() {
               <select
                 value={projectFilter}
                 onChange={(e) => setProjectFilter(e.target.value)}
-                className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg bg-zinc-950/90 border border-zinc-800 text-xs text-zinc-300 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
               >
                 <option value="ALL">All Projects</option>
                 {projects.map((p) => (
@@ -927,7 +1008,7 @@ export default function DashboardPage() {
                 <select
                   value={assigneeFilter}
                   onChange={(e) => setAssigneeFilter(e.target.value)}
-                  className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg bg-zinc-950/90 border border-zinc-800 text-xs text-zinc-300 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
                 >
                   <option value="ALL">All Assignees</option>
                   {dynamicAssignees.map((dev) => (
@@ -952,21 +1033,21 @@ export default function DashboardPage() {
         </div>
 
         {/* Task Table */}
-        <div className="overflow-x-auto border border-slate-800/80 rounded-xl">
-          <table className="w-full text-left text-sm text-slate-300">
-            <thead className="text-[11px] text-slate-400 uppercase bg-slate-950/80 border-b border-slate-800">
+        <div className="overflow-x-auto border border-zinc-800/80 rounded-xl bg-zinc-950/40">
+          <table className="w-full text-left text-sm text-zinc-300">
+            <thead className="text-[11px] text-zinc-400 uppercase tracking-wider bg-zinc-950/90 border-b border-zinc-800/80">
               <tr>
-                <th className="px-4 py-3 min-w-[340px]">Task Details</th>
-                <th className="px-4 py-3 whitespace-nowrap">Schedule &amp; Time Window</th>
-                <th className="px-4 py-3 whitespace-nowrap">Status</th>
-                <th className="px-4 py-3 whitespace-nowrap">Assignee</th>
-                <th className="px-4 py-3 text-right whitespace-nowrap">Proof-of-Work &amp; Actions</th>
+                <th className="px-5 py-3.5 min-w-[340px]">Task Details</th>
+                <th className="px-5 py-3.5 whitespace-nowrap">Schedule &amp; Time Window</th>
+                <th className="px-5 py-3.5 whitespace-nowrap">Status</th>
+                <th className="px-5 py-3.5 whitespace-nowrap">Assignee</th>
+                <th className="px-5 py-3.5 text-right whitespace-nowrap">Proof-of-Work &amp; Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 bg-slate-900/30">
+            <tbody className="divide-y divide-zinc-800/60 bg-transparent">
               {filteredTasks.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-10 text-center text-slate-500 text-xs">
+                  <td colSpan={5} className="px-5 py-12 text-center text-zinc-500 text-xs">
                     No tasks match the selected criteria.
                   </td>
                 </tr>
@@ -995,79 +1076,83 @@ export default function DashboardPage() {
                     <tr
                       key={task.id}
                       onClick={() => handleOpenDetail(task)}
-                      className={`hover:bg-slate-800/40 transition-colors cursor-pointer group ${
+                      className={`hover:bg-zinc-900/60 transition-colors cursor-pointer group ${
                         task.isBlocked ? "bg-rose-950/10" : ""
                       }`}
                     >
                       {/* Left Zone: ID, Bold Title & Truncated Subtitle */}
-                      <td className="px-4 py-3.5 min-w-[340px]">
+                      <td className="px-5 py-4 min-w-[340px]">
                         <div className="flex items-center gap-2 min-w-0">
-                          <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 shrink-0 whitespace-nowrap group-hover:bg-indigo-500/25 transition-colors">
+                          <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/25 shrink-0 whitespace-nowrap group-hover:border-indigo-400/40 transition-colors">
                             {task.code}
                           </span>
-                          <span className="text-sm font-semibold text-white group-hover:text-indigo-200 line-clamp-1 transition-colors">
+                          <span className="text-sm font-semibold text-white tracking-tight group-hover:text-indigo-200 line-clamp-1 transition-colors">
                             {task.title}
                           </span>
                           {task.isBlocked && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 shrink-0 whitespace-nowrap">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 shrink-0 whitespace-nowrap">
                               <ShieldAlert className="w-3 h-3" /> Blocked
                             </span>
                           )}
                         </div>
 
-                        <div className="mt-1 flex items-center gap-2 text-xs text-slate-400 min-w-0">
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-indigo-300 shrink-0 whitespace-nowrap">
+                        <div className="mt-1.5 flex items-center gap-2 text-xs text-zinc-400 min-w-0">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-indigo-300/90 shrink-0 whitespace-nowrap">
                             <FolderKanban className="w-3 h-3 text-indigo-400" />
                             <span>{task.project?.name || "Unassigned Project"}</span>
                           </span>
-                          <span className="text-slate-600 shrink-0">•</span>
-                          <span className="font-mono text-[11px] text-slate-300 shrink-0 whitespace-nowrap">
+                          <span className="text-zinc-700 shrink-0">•</span>
+                          <span className="font-mono tabular-nums text-[11px] text-zinc-300 shrink-0 whitespace-nowrap">
                             {task.storyPoints} pts
                           </span>
-                          <span className="text-slate-600 shrink-0">•</span>
+                          <span className="text-zinc-700 shrink-0">•</span>
                           <span
                             className={`text-[11px] font-semibold shrink-0 whitespace-nowrap ${
                               task.priority === "URGENT"
                                 ? "text-rose-400"
                                 : task.priority === "HIGH"
                                 ? "text-amber-400"
-                                : "text-slate-400"
+                                : "text-zinc-400"
                             }`}
                           >
                             {task.priority}
                           </span>
                           {task.description && (
                             <>
-                              <span className="text-slate-600 shrink-0">•</span>
-                              <span className="line-clamp-1 text-slate-400">{task.description}</span>
+                              <span className="text-zinc-700 shrink-0">•</span>
+                              <span className="line-clamp-1 text-zinc-400">{task.description}</span>
                             </>
                           )}
                         </div>
                       </td>
 
                       {/* Middle Zone: Schedule & Consolidated Countdown Window */}
-                      <td className="px-4 py-3.5 whitespace-nowrap">
+                      <td className="px-5 py-4 whitespace-nowrap">
                         {timeStatus.hasDeadline ? (
                           <div className="space-y-1.5">
-                            <div className="flex flex-col gap-0.5 text-[11px] text-slate-300">
+                            <div className="flex flex-col gap-0.5 text-[11px] text-zinc-300">
                               {timeStatus.assignedLabel && (
-                                <div className="flex items-center gap-1.5 whitespace-nowrap text-slate-400">
-                                  <Calendar className="w-3 h-3 text-slate-500 shrink-0" />
+                                <div className="flex items-center gap-1.5 whitespace-nowrap text-zinc-400">
+                                  <Calendar className="w-3 h-3 text-zinc-500 shrink-0" />
                                   <span>Assigned:</span>
-                                  <span className="font-mono text-slate-300">{timeStatus.assignedLabel}</span>
+                                  <span className="font-mono tabular-nums text-zinc-300">
+                                    {timeStatus.assignedLabel}
+                                  </span>
                                 </div>
                               )}
                               {timeStatus.dueLabel && (
                                 <div className="flex items-center gap-1.5 whitespace-nowrap">
                                   <Calendar className="w-3 h-3 text-indigo-400 shrink-0" />
-                                  <span className="text-slate-400">Deadline:</span>
-                                  <span className="font-mono font-medium text-white">{timeStatus.dueLabel}</span>
+                                  <span className="text-zinc-400">Deadline:</span>
+                                  <span className="font-mono tabular-nums font-medium text-white">
+                                    {timeStatus.dueLabel}
+                                  </span>
                                 </div>
                               )}
                             </div>
                             {countdownText && (
                               <span
-                                className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-md border whitespace-nowrap ${timeStatus.badgeClasses}`}
+                                className={`inline-flex items-center gap-1.5 text-[11px] font-mono tabular-nums font-semibold px-2.5 py-0.5 rounded-full border whitespace-nowrap ${timeStatus.badgeClasses}`}
                               >
                                 <Clock className="w-3 h-3 shrink-0" />
                                 <span>{countdownText}</span>
@@ -1075,57 +1160,70 @@ export default function DashboardPage() {
                             )}
                           </div>
                         ) : (
-                          <span className="text-xs text-slate-500 italic whitespace-nowrap">
+                          <span className="text-xs text-zinc-500 italic whitespace-nowrap">
                             No deadline set
                           </span>
                         )}
                       </td>
 
-                      {/* Interactive Status Dropdown */}
+                      {/* Pill-Shaped Status Tag with Glowing Dot */}
                       <td
-                        className="px-4 py-3.5 whitespace-nowrap"
+                        className="px-5 py-4 whitespace-nowrap"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <select
-                          disabled={isRowBusy || !isTaskOwner}
-                          value={task.status}
-                          onClick={(e) => e.stopPropagation()}
-                          onChange={(e) => handleStatusChange(task.id, e.target.value)}
-                          title={
-                            !isTaskOwner
-                              ? `Locked: Only ${task.assignee || "the assigned developer"} or a PM can modify status`
-                              : "Change task status"
-                          }
-                          className={`text-xs font-semibold px-2.5 py-1.5 rounded-lg border transition-colors ${
-                            !isTaskOwner
-                              ? "opacity-60 cursor-not-allowed bg-slate-900 text-slate-500 border-slate-800"
-                              : "cursor-pointer focus:outline-none focus:ring-1 focus:ring-indigo-500 " +
-                                (task.status === "DONE"
-                                  ? "bg-emerald-950/40 text-emerald-300 border-emerald-500/30"
-                                  : task.status === "IN_PROGRESS"
-                                  ? "bg-sky-950/40 text-sky-300 border-sky-500/30"
-                                  : task.status === "IN_REVIEW"
-                                  ? "bg-amber-950/40 text-amber-300 border-amber-500/30"
-                                  : task.status === "TODO"
-                                  ? "bg-slate-800 text-slate-200 border-slate-700"
-                                  : "bg-slate-900 text-slate-400 border-slate-800")
-                          }`}
-                        >
-                          {isManager && <option value="BACKLOG">BACKLOG</option>}
-                          <option value="TODO">TODO</option>
-                          <option value="IN_PROGRESS">IN_PROGRESS</option>
-                          <option value="IN_REVIEW">
-                            IN_REVIEW {task.status !== "IN_REVIEW" && !hasSubmittedLinks ? "(Submit Proof)" : ""}
-                          </option>
-                          <option value="DONE">
-                            DONE {task.status !== "DONE" ? "(Submit Proof)" : ""}
-                          </option>
-                        </select>
+                        <div className="relative inline-flex items-center">
+                          <span
+                            className={`w-2 h-2 rounded-full absolute left-2.5 pointer-events-none ${
+                              task.status === "DONE"
+                                ? "bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.8)]"
+                                : task.status === "IN_PROGRESS"
+                                ? "bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.8)]"
+                                : task.status === "IN_REVIEW"
+                                ? "bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]"
+                                : "bg-zinc-400"
+                            }`}
+                          />
+                          <select
+                            disabled={isRowBusy || !isTaskOwner}
+                            value={task.status}
+                            onClick={(e) => e.stopPropagation()}
+                            onChange={(e) => handleStatusChange(task.id, e.target.value)}
+                            title={
+                              !isTaskOwner
+                                ? `Locked: Only ${task.assignee || "the assigned developer"} or a PM can modify status`
+                                : "Change task status"
+                            }
+                            className={`text-xs font-semibold pl-6 pr-3 py-1.5 rounded-full border transition-colors ${
+                              !isTaskOwner
+                                ? "opacity-60 cursor-not-allowed bg-zinc-900 text-zinc-500 border-zinc-800"
+                                : "cursor-pointer focus:outline-none focus:ring-1 focus:ring-indigo-500 " +
+                                  (task.status === "DONE"
+                                    ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
+                                    : task.status === "IN_PROGRESS"
+                                    ? "bg-sky-500/10 text-sky-300 border-sky-500/30"
+                                    : task.status === "IN_REVIEW"
+                                    ? "bg-amber-500/10 text-amber-300 border-amber-500/30"
+                                    : task.status === "TODO"
+                                    ? "bg-zinc-900 text-zinc-200 border-zinc-700/80"
+                                    : "bg-zinc-950 text-zinc-400 border-zinc-800")
+                            }`}
+                          >
+                            {isManager && <option value="BACKLOG">BACKLOG</option>}
+                            <option value="TODO">TODO</option>
+                            <option value="IN_PROGRESS">IN_PROGRESS</option>
+                            <option value="IN_REVIEW">
+                              IN_REVIEW {task.status !== "IN_REVIEW" && !hasSubmittedLinks ? "(Submit Proof)" : ""}
+                            </option>
+                            <option value="DONE">
+                              DONE {task.status !== "DONE" ? "(Submit Proof)" : ""}
+                            </option>
+                          </select>
+                        </div>
                       </td>
 
                       {/* Assignee */}
                       <td
-                        className="px-4 py-3.5 text-xs text-slate-300 whitespace-nowrap"
+                        className="px-5 py-4 text-xs text-zinc-300 whitespace-nowrap"
                         onClick={(e) => isManager && e.stopPropagation()}
                       >
                         {isManager ? (
@@ -1134,7 +1232,7 @@ export default function DashboardPage() {
                             disabled={isRowBusy}
                             onChange={(e) => handleAssigneeChange(task.id, e.target.value)}
                             title="Reassign team member & set fixed deadline (PM only)"
-                            className="text-xs bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer max-w-[140px]"
+                            className="text-xs bg-zinc-950 border border-zinc-800 hover:border-zinc-700 rounded-lg px-2.5 py-1.5 text-zinc-200 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer max-w-[140px]"
                           >
                             <option value="">Unassigned</option>
                             {dynamicAssignees.map((dev) => (
@@ -1150,12 +1248,12 @@ export default function DashboardPage() {
                             </option>
                           </select>
                         ) : (
-                          <div className="flex items-center gap-1.5 whitespace-nowrap">
+                          <div className="flex items-center gap-2 whitespace-nowrap">
                             <span
                               className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${
                                 isAssignedToActiveDev
-                                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
-                                  : "bg-indigo-600/30 text-indigo-300 border border-indigo-500/30"
+                                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/35"
+                                  : "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"
                               }`}
                             >
                               {task.assignee ? task.assignee[0] : "—"}
@@ -1164,13 +1262,13 @@ export default function DashboardPage() {
                               className={
                                 isAssignedToActiveDev
                                   ? "text-emerald-300 font-semibold"
-                                  : "text-slate-300"
+                                  : "text-zinc-300"
                               }
                             >
                               {task.assignee || "Unassigned"}
                             </span>
                             {isAssignedToActiveDev && (
-                              <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-medium">
+                              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 font-medium">
                                 You
                               </span>
                             )}
@@ -1180,17 +1278,16 @@ export default function DashboardPage() {
 
                       {/* Right Zone: Proof-of-Work Status & Single-Line Primary Action */}
                       <td
-                        className="px-4 py-3.5 whitespace-nowrap text-right"
+                        className="px-5 py-4 whitespace-nowrap text-right"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <div className="flex items-center justify-end gap-2 whitespace-nowrap">
-                          {/* Developer Mode: Other Developer's Task -> Locked Badge */}
                           {isDeveloper && !isTaskOwner ? (
                             <span
                               title={`Assigned to ${task.assignee || "another team member"}. Read-only access.`}
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-800/80 border border-slate-700/60 text-slate-400 text-xs font-mono select-none shrink-0"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 text-xs font-mono select-none shrink-0"
                             >
-                              <Lock className="w-3.5 h-3.5 text-slate-500" />
+                              <Lock className="w-3.5 h-3.5 text-zinc-500" />
                               <span>Assigned to {task.assignee || "Unassigned"}</span>
                             </span>
                           ) : (
@@ -1203,7 +1300,7 @@ export default function DashboardPage() {
                                       href={task.gitRepoLink}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 transition-colors whitespace-nowrap shrink-0"
+                                      className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-zinc-900 hover:bg-zinc-800 text-indigo-300 border border-zinc-800 hover:border-indigo-500/40 transition-colors whitespace-nowrap shrink-0"
                                     >
                                       <GitBranch className="w-3 h-3" />
                                       <span>GitHub Repo</span>
@@ -1215,7 +1312,7 @@ export default function DashboardPage() {
                                       href={task.demoLink}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition-colors whitespace-nowrap shrink-0"
+                                      className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-zinc-900 hover:bg-zinc-800 text-emerald-300 border border-zinc-800 hover:border-emerald-500/40 transition-colors whitespace-nowrap shrink-0"
                                     >
                                       <Globe className="w-3 h-3" />
                                       <span>Live Demo</span>
@@ -1227,7 +1324,7 @@ export default function DashboardPage() {
                                 (task.status === "TODO" || task.status === "IN_PROGRESS") && (
                                   <span
                                     title="Proof of Work Required: GitHub + Demo Link"
-                                    className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/25 whitespace-nowrap shrink-0"
+                                    className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/25 whitespace-nowrap shrink-0"
                                   >
                                     GitHub + Demo Required
                                   </span>
@@ -1237,7 +1334,7 @@ export default function DashboardPage() {
                               {/* Review Status Pill when DONE or IN_REVIEW */}
                               {(task.status === "DONE" || task.status === "IN_REVIEW") && (
                                 <span
-                                  className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg border whitespace-nowrap shrink-0 ${
+                                  className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full border whitespace-nowrap shrink-0 ${
                                     task.isVerified
                                       ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
                                       : "bg-amber-500/15 text-amber-300 border-amber-500/30"
@@ -1259,7 +1356,7 @@ export default function DashboardPage() {
                                       disabled={isRowBusy}
                                       onClick={() => handleStatusChange(task.id, "IN_PROGRESS")}
                                       title="Move task to In Progress"
-                                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/30 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer"
                                     >
                                       <Play className="w-3 h-3 shrink-0" />
                                       <span>Start Work</span>
@@ -1273,7 +1370,7 @@ export default function DashboardPage() {
                                         disabled={isRowBusy}
                                         onClick={() => openProofModal(task, "DONE")}
                                         title="Submit GitHub & Live Demo links to complete task"
-                                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm shadow-emerald-600/20 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                                       >
                                         <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                                         <span>Submit Links</span>
@@ -1292,7 +1389,7 @@ export default function DashboardPage() {
                                           )
                                         }
                                         title="Edit submitted GitHub & Demo links"
-                                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 hover:border-zinc-700 text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer"
                                       >
                                         <span>Edit Links</span>
                                       </button>
@@ -1302,7 +1399,7 @@ export default function DashboardPage() {
                                     type="button"
                                     onClick={() => handleOpenDetail(task)}
                                     title="Open Task Process & Log Daily Standup Note"
-                                    className="p-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 transition-all shrink-0 cursor-pointer"
+                                    className="p-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/25 transition-all shrink-0 cursor-pointer"
                                   >
                                     <FileText className="w-3.5 h-3.5" />
                                   </button>
@@ -1318,7 +1415,7 @@ export default function DashboardPage() {
                                       disabled={isRowBusy}
                                       onClick={() => handleVerifyTask(task.id, "APPROVE")}
                                       title="Approve & Verify completed proof of work"
-                                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition-all whitespace-nowrap shrink-0 cursor-pointer"
                                     >
                                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                                       <span>Approve &amp; Verify</span>
@@ -1345,14 +1442,14 @@ export default function DashboardPage() {
                                 title={task.isBlocked ? "Task is Blocked (Click to Unblock)" : "Mark Task as Blocked"}
                                 className={`p-1.5 rounded-lg border transition-all shrink-0 cursor-pointer ${
                                   task.isBlocked
-                                    ? "bg-rose-500/20 text-rose-300 border-rose-500/40 hover:bg-rose-500/30"
-                                    : "bg-slate-800 text-slate-400 border-slate-700 hover:text-slate-200 hover:bg-slate-700"
+                                    ? "bg-rose-500/15 text-rose-300 border-rose-500/35 hover:bg-rose-500/25"
+                                    : "bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-zinc-200 hover:border-zinc-700"
                                 }`}
                               >
                                 {task.isBlocked ? (
                                   <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
                                 ) : (
-                                  <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
+                                  <ShieldCheck className="w-3.5 h-3.5 text-zinc-400" />
                                 )}
                               </button>
 
@@ -1363,7 +1460,7 @@ export default function DashboardPage() {
                                   disabled={isRowBusy}
                                   onClick={() => handleDeleteTask(task.id)}
                                   title="Delete Task (PM view)"
-                                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 transition-all shrink-0 cursor-pointer"
+                                  className="p-1.5 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 transition-all shrink-0 cursor-pointer"
                                 >
                                   <Trash2 className="w-4 h-4" />
                                 </button>

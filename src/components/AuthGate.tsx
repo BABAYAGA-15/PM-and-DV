@@ -116,52 +116,87 @@ export function AuthGate({ children }: AuthGateProps) {
   // 1. Session Restoration Loading Screen
   if (isAuthLoading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-950 text-slate-400 gap-3">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
-        <span className="text-xs font-mono tracking-wide text-slate-400">
-          Loading DevPulse Secure Session...
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#09090B] text-zinc-400 gap-3">
+        <Loader2 className="w-7 h-7 animate-spin text-indigo-500" />
+        <span className="text-xs font-mono tracking-wide text-zinc-400">
+          Restoring DevPulse Session...
         </span>
       </div>
     );
   }
 
-  // 2. If already authenticated, render protected application routes
+  // 2. If authenticated, render Obsidian canvas with role-based subtle top radial ambient glow
   if (authUser) {
-    return <>{children}</>;
+    const ambientStyle =
+      authUser.role === "DEVELOPER"
+        ? {
+            backgroundImage:
+              "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 185, 129, 0.06), transparent 70%)",
+          }
+        : {
+            backgroundImage:
+              "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.08), transparent 70%)",
+          };
+
+    return (
+      <div className="min-h-screen flex flex-col bg-[#09090B] relative" style={ambientStyle}>
+        {children}
+      </div>
+    );
   }
 
-  // 3. Otherwise, render Root Access Portal
+  // 3. Otherwise, render Linear/Vercel-inspired Root Access Portal over subtle dot-grid background
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 bg-slate-950 text-slate-100 relative overflow-hidden">
-      {/* Background Ambient Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-[450px] h-[300px] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 bg-[#09090B] text-zinc-100 relative overflow-hidden">
+      {/* Subtle Dot-Grid Background */}
+      <div className="absolute inset-0 bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:20px_20px] opacity-70 pointer-events-none" />
+
+      {/* Role-Aware Top Ambient Radial Glow */}
+      <div
+        className={`absolute -top-24 left-1/2 -translate-x-1/2 w-[640px] h-[360px] rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${
+          activeTab === "DEVELOPER" ? "bg-emerald-500/[0.07]" : "bg-indigo-500/[0.09]"
+        }`}
+      />
 
       {/* Brand Header */}
-      <div className="flex flex-col items-center text-center mb-6 z-10 space-y-2">
-        <div className="flex items-center gap-2.5">
-          <div className="p-2.5 rounded-xl bg-gradient-to-br from-indigo-500/20 to-emerald-500/20 border border-indigo-500/30 text-indigo-400 shadow-lg shadow-indigo-500/10">
-            <Layers className="w-6 h-6" />
+      <div className="flex flex-col items-center text-center mb-7 z-10 space-y-2.5">
+        <div className="flex items-center gap-3">
+          <div className="p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-indigo-400 shadow-lg shadow-black/40">
+            <Layers className="w-5 h-5" />
           </div>
-          <span className="text-2xl font-extrabold tracking-tight text-white flex items-center gap-2">
-            DevPulse
-            <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+          <div className="flex items-center gap-2">
+            <span className="text-2xl font-bold tracking-tight text-white">
+              DevPulse
+            </span>
+            <span className="text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-zinc-900 text-zinc-400 border border-zinc-800">
               SEPM Portal
             </span>
-          </span>
+          </div>
         </div>
-        <p className="text-xs text-slate-400 max-w-sm leading-relaxed">
-          Agile Software Engineering &amp; Project Management Suite. Please sign in to access your designated workspace.
+        <p className="text-xs text-zinc-400 max-w-sm leading-relaxed">
+          Agile Software Engineering &amp; Project Management workspace. Sign in to access your role-scoped environment.
         </p>
       </div>
 
-      {/* Main Login Card */}
-      <div className="w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8 backdrop-blur-xl relative z-10 overflow-hidden">
-        {/* Subtle Ambient Top Border */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-sky-400 to-emerald-500" />
+      {/* Glowing Glassmorphic Login Card */}
+      <div
+        className={`w-full max-w-md bg-[#111114]/90 border border-zinc-800/90 rounded-2xl p-6 sm:p-8 backdrop-blur-xl relative z-10 overflow-hidden transition-shadow duration-500 ${
+          activeTab === "DEVELOPER"
+            ? "shadow-[0_0_60px_-15px_rgba(16,185,129,0.22)]"
+            : "shadow-[0_0_60px_-15px_rgba(99,102,241,0.25)]"
+        }`}
+      >
+        {/* Top 1px Gradient Accent Hairline */}
+        <div
+          className={`absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r transition-all duration-300 ${
+            activeTab === "DEVELOPER"
+              ? "from-transparent via-emerald-500/80 to-transparent"
+              : "from-transparent via-indigo-500/80 to-transparent"
+          }`}
+        />
 
-        {/* Role Tab Selector */}
-        <div className="grid grid-cols-2 p-1 bg-slate-950/80 border border-slate-800 rounded-xl mb-6 text-xs font-semibold">
+        {/* Smooth Segmented Role Control */}
+        <div className="grid grid-cols-2 p-1 bg-zinc-950/90 border border-zinc-800/80 rounded-xl mb-6 text-xs font-semibold">
           <button
             type="button"
             onClick={() => {
@@ -170,8 +205,8 @@ export function AuthGate({ children }: AuthGateProps) {
             }}
             className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg transition-all cursor-pointer ${
               activeTab === "MANAGER"
-                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/30 font-bold"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25 font-semibold"
+                : "text-zinc-400 hover:text-zinc-200"
             }`}
           >
             <Briefcase className="w-3.5 h-3.5 shrink-0" />
@@ -186,8 +221,8 @@ export function AuthGate({ children }: AuthGateProps) {
             }}
             className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg transition-all cursor-pointer ${
               activeTab === "DEVELOPER"
-                ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30 font-bold"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/25 font-semibold"
+                : "text-zinc-400 hover:text-zinc-200"
             }`}
           >
             <Code2 className="w-3.5 h-3.5 shrink-0" />
@@ -202,23 +237,22 @@ export function AuthGate({ children }: AuthGateProps) {
             onSubmit={handleManagerSubmit}
             className="space-y-4 animate-in fade-in duration-200"
           >
-            <div className="p-3 rounded-xl bg-indigo-950/30 border border-indigo-500/20 text-indigo-300 text-xs flex items-center gap-2.5">
+            <div className="p-3 rounded-xl bg-indigo-500/[0.06] border border-indigo-500/20 text-indigo-300/90 text-xs flex items-center gap-2.5">
               <ShieldCheck className="w-4 h-4 text-indigo-400 shrink-0" />
               <span>
-                Administrative access: Full sprint planning, fixed-deadline assignment, and proof-of-work verification.
+                Administrative governance: project allocation, fixed deadlines, and proof-of-work verification.
               </span>
             </div>
 
-            {/* Inline Error Alert */}
             {managerError && (
-              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2.5 animate-in fade-in">
+              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs flex items-start gap-2.5 animate-in fade-in">
                 <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                 <div className="leading-relaxed font-medium">{managerError}</div>
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
                 Username
               </label>
               <input
@@ -236,12 +270,12 @@ export function AuthGate({ children }: AuthGateProps) {
                 }}
                 placeholder="Enter manager username"
                 autoComplete="off"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all font-mono"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all font-mono"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -266,18 +300,18 @@ export function AuthGate({ children }: AuthGateProps) {
                       ? ({ WebkitTextSecurity: "disc" } as React.CSSProperties)
                       : undefined
                   }
-                  className="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all font-mono"
+                  className="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all font-mono"
                 />
                 <button
                   type="button"
                   onClick={() => setShowManagerPassword(!showManagerPassword)}
-                  className="absolute right-3 top-2.5 p-1 text-slate-400 hover:text-slate-200 transition-colors focus:outline-none cursor-pointer"
+                  className="absolute right-3 top-2.5 p-1 text-zinc-400 hover:text-zinc-200 transition-colors focus:outline-none cursor-pointer"
                   title={showManagerPassword ? "Hide password" : "Show password"}
                 >
                   {showManagerPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-              <p className="text-[11px] text-slate-500 mt-1">
+              <p className="text-[11px] text-zinc-500 mt-1.5">
                 Format: <span className="text-indigo-400 font-mono">&lt;username&gt;@DevPulse</span>
               </p>
             </div>
@@ -286,7 +320,7 @@ export function AuthGate({ children }: AuthGateProps) {
               <button
                 type="submit"
                 disabled={isManagerSubmitting}
-                className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25 transition-all flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-50 cursor-pointer"
               >
                 <span>Sign In as Project Manager</span>
                 <ArrowRight className="w-4 h-4" />
@@ -302,23 +336,22 @@ export function AuthGate({ children }: AuthGateProps) {
             onSubmit={handleDeveloperSubmit}
             className="space-y-4 animate-in fade-in duration-200"
           >
-            <div className="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/20 text-emerald-300 text-xs flex items-center gap-2.5">
+            <div className="p-3 rounded-xl bg-emerald-500/[0.06] border border-emerald-500/20 text-emerald-300/90 text-xs flex items-center gap-2.5">
               <KeyRound className="w-4 h-4 text-emerald-400 shrink-0" />
               <span>
-                Developer workspace: Dedicated view strictly isolated to tasks assigned to your name.
+                Developer workspace: strictly isolated to your assigned tasks and proof-of-work deliverables.
               </span>
             </div>
 
-            {/* Inline Error Alert */}
             {developerError && (
-              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2.5 animate-in fade-in">
+              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs flex items-start gap-2.5 animate-in fade-in">
                 <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                 <div className="leading-relaxed font-medium">{developerError}</div>
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
                 Username
               </label>
               <input
@@ -336,15 +369,15 @@ export function AuthGate({ children }: AuthGateProps) {
                 }}
                 placeholder="Enter your assigned username"
                 autoComplete="off"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-all"
               />
-              <p className="text-[11px] text-slate-500 mt-1">
+              <p className="text-[11px] text-zinc-500 mt-1">
                 Enter the exact name assigned by your Project Manager.
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -369,19 +402,19 @@ export function AuthGate({ children }: AuthGateProps) {
                       ? ({ WebkitTextSecurity: "disc" } as React.CSSProperties)
                       : undefined
                   }
-                  className="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all font-mono"
+                  className="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-zinc-950/90 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-all font-mono"
                 />
                 <button
                   type="button"
                   onClick={() => setShowDeveloperPassword(!showDeveloperPassword)}
-                  className="absolute right-3 top-2.5 p-1 text-slate-400 hover:text-slate-200 transition-colors focus:outline-none cursor-pointer"
+                  className="absolute right-3 top-2.5 p-1 text-zinc-400 hover:text-zinc-200 transition-colors focus:outline-none cursor-pointer"
                   title={showDeveloperPassword ? "Hide password" : "Show password"}
                 >
                   {showDeveloperPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
               <div className="flex items-center justify-between text-[11px] mt-1.5">
-                <span className="text-slate-500">
+                <span className="text-zinc-500">
                   Format: <span className="text-emerald-400 font-mono">&lt;yourname&gt;@DevPulse</span>
                 </span>
                 <button
@@ -398,7 +431,7 @@ export function AuthGate({ children }: AuthGateProps) {
               <button
                 type="submit"
                 disabled={isDeveloperSubmitting}
-                className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-50 cursor-pointer"
               >
                 <span>Sign In as Developer</span>
                 <ArrowRight className="w-4 h-4" />
@@ -408,9 +441,9 @@ export function AuthGate({ children }: AuthGateProps) {
         )}
 
         {/* Footer Security Note */}
-        <div className="mt-6 pt-4 border-t border-slate-800/80 text-center">
-          <span className="text-[11px] text-slate-500">
-            DevPulse Role-Based Access Control • Session encrypted in local storage
+        <div className="mt-6 pt-4 border-t border-zinc-800/80 text-center">
+          <span className="text-[11px] text-zinc-500">
+            DevPulse Role-Based Access Control • Strict Session Isolation
           </span>
         </div>
       </div>

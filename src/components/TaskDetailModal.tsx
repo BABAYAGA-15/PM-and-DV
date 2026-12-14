@@ -414,15 +414,15 @@ export function TaskDetailModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
       <div
-        className="w-full max-w-2xl rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-6 text-slate-100 relative max-h-[92vh] overflow-y-auto space-y-6"
+        className="w-full max-w-2xl rounded-2xl bg-[#111114]/95 border border-zinc-800/90 shadow-2xl p-6 text-zinc-100 relative max-h-[92vh] overflow-y-auto space-y-6 animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+          className="absolute top-5 right-5 p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
           type="button"
         >
           <X className="w-5 h-5" />
@@ -431,17 +431,17 @@ export function TaskDetailModal({
         {/* Modal Header */}
         <div>
           <div className="flex items-center gap-2 mb-2 flex-wrap">
-            <span className="font-mono text-sm font-bold px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
+            <span className="font-mono text-sm font-bold px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/25">
               {task.code}
             </span>
             {task.project?.name && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-md bg-zinc-900 text-zinc-200 border border-zinc-800">
                 <FolderKanban className="w-3.5 h-3.5 text-indigo-400" />
                 {task.project.name}
               </span>
             )}
             {task.isBlocked && (
-              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/25">
                 <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
                 Blocked
               </span>
@@ -453,7 +453,7 @@ export function TaskDetailModal({
         </div>
 
         {/* SECTION: Task Description / Requirements (Top Box) */}
-        <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800/80 space-y-2.5">
+        <div className="bg-zinc-950/70 p-4 rounded-xl border border-zinc-800/80 space-y-2.5">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
               <FileText className="w-4 h-4 text-indigo-400" />
@@ -462,12 +462,12 @@ export function TaskDetailModal({
               </h3>
             </div>
             {isDeveloper ? (
-              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 flex items-center gap-1.5">
-                <Lock className="w-3 h-3 text-slate-400" />
+              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 flex items-center gap-1.5">
+                <Lock className="w-3 h-3 text-zinc-400" />
                 Read-Only (Assigned by PM)
               </span>
             ) : (
-              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/30 text-indigo-300">
+              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300">
                 Project Manager Editable
               </span>
             )}
@@ -475,11 +475,11 @@ export function TaskDetailModal({
 
           {isDeveloper ? (
             /* Developer Mode: Read-Only Description */
-            <div className="text-xs text-slate-300 leading-relaxed bg-slate-900/60 p-3.5 rounded-lg border border-slate-800 min-h-[48px]">
+            <div className="text-xs text-zinc-300 leading-relaxed bg-zinc-900/60 p-3.5 rounded-lg border border-zinc-800 min-h-[48px]">
               {task.description && task.description.trim().length > 0 ? (
                 <p className="whitespace-pre-wrap">{task.description}</p>
               ) : (
-                <p className="text-slate-500 italic">No technical requirements specified by Project Manager.</p>
+                <p className="text-zinc-500 italic">No technical requirements specified by Project Manager.</p>
               )}
             </div>
           ) : (
@@ -490,10 +490,10 @@ export function TaskDetailModal({
                 value={descriptionInput}
                 onChange={(e) => setDescriptionInput(e.target.value)}
                 placeholder="Specify technical requirements, acceptance criteria, architectural constraints, and deliverables..."
-                className="w-full px-3.5 py-2.5 rounded-lg border bg-slate-900 border-slate-700/80 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 resize-none transition-all"
+                className="w-full px-3.5 py-2.5 rounded-lg border bg-zinc-900 border-zinc-800 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60 resize-none transition-all"
               />
               <div className="flex items-center justify-between pt-0.5">
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[11px] text-zinc-500">
                   Update technical scope, architectural notes, or acceptance criteria.
                 </span>
                 <div className="flex items-center gap-2">
@@ -507,7 +507,7 @@ export function TaskDetailModal({
                     type="button"
                     disabled={isSavingDescription}
                     onClick={handleSaveDescription}
-                    className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20 active:scale-95"
+                    className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 transition-all flex items-center gap-1.5 shadow-[0_0_16px_rgba(99,102,241,0.2)] active:scale-95 cursor-pointer"
                   >
                     {isSavingDescription ? (
                       <>
@@ -528,9 +528,9 @@ export function TaskDetailModal({
         </div>
 
         {/* Metadata Details Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-950/40 p-4 rounded-xl border border-slate-800/80 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-zinc-950/50 p-4 rounded-xl border border-zinc-800/80 text-xs">
           <div>
-            <span className="text-slate-500 block mb-1">Assignee</span>
+            <span className="text-zinc-500 block mb-1">Assignee</span>
             {isManager && isEditingAssignee ? (
               <div className="flex items-center gap-1">
                 <input
@@ -539,7 +539,7 @@ export function TaskDetailModal({
                   value={assigneeInput}
                   onChange={(e) => setAssigneeInput(e.target.value)}
                   placeholder="Custom name..."
-                  className="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 w-28"
+                  className="px-2 py-1 rounded-md bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:ring-1 focus:ring-indigo-500 w-28"
                   autoFocus
                   onKeyDown={(e) => {
                     if (e.key === "Enter") handleSaveAssignee();
@@ -555,7 +555,7 @@ export function TaskDetailModal({
                   type="button"
                   disabled={isSavingAssignee}
                   onClick={handleSaveAssignee}
-                  className="p-1 rounded bg-indigo-600 hover:bg-indigo-500 text-white"
+                  className="p-1 rounded bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer"
                   title="Save Assignee"
                 >
                   <Check className="w-3 h-3" />
@@ -564,7 +564,7 @@ export function TaskDetailModal({
                   type="button"
                   disabled={isSavingAssignee}
                   onClick={() => setIsEditingAssignee(false)}
-                  className="p-1 rounded text-slate-400 hover:text-white"
+                  className="p-1 rounded text-zinc-400 hover:text-white cursor-pointer"
                   title="Cancel"
                 >
                   <X className="w-3 h-3" />
@@ -578,7 +578,7 @@ export function TaskDetailModal({
                     setIsEditingAssignee(true);
                   }
                 }}
-                className={`flex items-center gap-1.5 font-medium text-slate-200 ${
+                className={`flex items-center gap-1.5 font-medium text-zinc-200 ${
                   isManager ? "cursor-pointer hover:text-indigo-300 transition-colors group" : ""
                 }`}
                 title={isManager ? "Click to edit assignee (PM only)" : `Assigned to ${task.assignee || "Unassigned"}`}
@@ -586,12 +586,12 @@ export function TaskDetailModal({
                 <User className="w-3.5 h-3.5 text-indigo-400" />
                 <span>{task.assignee || "Unassigned"}</span>
                 {isManager && (
-                  <span className="text-[10px] text-slate-500 opacity-60 group-hover:opacity-100 group-hover:text-indigo-400 transition-all">
+                  <span className="text-[10px] text-zinc-500 opacity-60 group-hover:opacity-100 group-hover:text-indigo-400 transition-all">
                     ✎
                   </span>
                 )}
                 {isDeveloper && task.assignee === activeDeveloper && (
-                  <span className="text-[9px] bg-emerald-500/20 text-emerald-300 px-1 py-0.2 rounded font-semibold">
+                  <span className="text-[9px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 px-1.5 py-0.5 rounded-full font-semibold">
                     You
                   </span>
                 )}
@@ -600,14 +600,14 @@ export function TaskDetailModal({
           </div>
 
           <div>
-            <span className="text-slate-500 block mb-1">Priority</span>
+            <span className="text-zinc-500 block mb-1">Priority</span>
             <span
               className={`font-semibold ${
                 task.priority === "URGENT"
                   ? "text-rose-400"
                   : task.priority === "HIGH"
                   ? "text-amber-400"
-                  : "text-slate-300"
+                  : "text-zinc-300"
               }`}
             >
               {task.priority}
@@ -615,15 +615,15 @@ export function TaskDetailModal({
           </div>
 
           <div>
-            <span className="text-slate-500 block mb-1">Story Points</span>
-            <div className="flex items-center gap-1.5 font-mono font-semibold text-sky-400">
+            <span className="text-zinc-500 block mb-1">Story Points</span>
+            <div className="flex items-center gap-1.5 font-mono tabular-nums font-semibold text-indigo-300">
               <Kanban className="w-3.5 h-3.5" />
               <span>{task.storyPoints} pts</span>
             </div>
           </div>
 
           <div>
-            <span className="text-slate-500 block mb-1">Project</span>
+            <span className="text-zinc-500 block mb-1">Project</span>
             <span className="font-medium text-indigo-300 truncate block">
               {task.project ? task.project.name : "Unassigned Project"}
             </span>
@@ -631,7 +631,7 @@ export function TaskDetailModal({
         </div>
 
         {/* SECTION: Visual 5-Step SDLC Process Pipeline */}
-        <div className="bg-slate-950/50 p-5 rounded-xl border border-slate-800 space-y-4">
+        <div className="bg-zinc-950/60 p-5 rounded-xl border border-zinc-800/80 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Activity className="w-4 h-4 text-indigo-400" />
@@ -639,13 +639,13 @@ export function TaskDetailModal({
                 SDLC Process Pipeline
               </h3>
             </div>
-            <span className="text-xs font-mono font-bold text-indigo-400">
+            <span className="text-xs font-mono tabular-nums font-bold text-indigo-400">
               {completionPercentage}% Complete
             </span>
           </div>
 
           {/* Progress Bar */}
-          <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+          <div className="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
             <div
               className={`h-full transition-all duration-500 ${
                 task.isBlocked
@@ -663,7 +663,6 @@ export function TaskDetailModal({
             {SDLC_STEPS.map((step, idx) => {
               const isCompleted = idx < activeStep;
               const isCurrent = idx === activeStep;
-              const isRemaining = idx > activeStep;
 
               return (
                 <div
@@ -678,12 +677,12 @@ export function TaskDetailModal({
                     canEditTask ? "cursor-pointer" : "cursor-default"
                   } ${
                     isCompleted
-                      ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/20"
+                      ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/15"
                       : isCurrent
                       ? task.isBlocked
-                        ? "bg-rose-500/20 border-rose-500 text-rose-300 ring-2 ring-rose-500/30"
-                        : "bg-sky-500/20 border-sky-400 text-sky-200 ring-2 ring-sky-500/30 font-bold"
-                      : "bg-slate-900 border-slate-800 text-slate-500 hover:border-slate-700 hover:text-slate-400"
+                        ? "bg-rose-500/15 border-rose-500/60 text-rose-300 ring-1 ring-rose-500/30"
+                        : "bg-indigo-500/15 border-indigo-400/60 text-indigo-200 ring-1 ring-indigo-500/30 font-bold"
+                      : "bg-zinc-900 border-zinc-800 text-zinc-500 hover:border-zinc-700 hover:text-zinc-400"
                   }`}
                 >
                   <div className="mb-1">
@@ -693,10 +692,10 @@ export function TaskDetailModal({
                       task.isBlocked ? (
                         <ShieldAlert className="w-4 h-4 text-rose-400" />
                       ) : (
-                        <Clock className="w-4 h-4 text-sky-400 animate-pulse" />
+                        <Clock className="w-4 h-4 text-indigo-400 animate-pulse" />
                       )
                     ) : (
-                      <span className="w-4 h-4 rounded-full border border-slate-700 flex items-center justify-center text-[9px] text-slate-500">
+                      <span className="w-4 h-4 rounded-full border border-zinc-700 flex items-center justify-center text-[9px] text-zinc-500">
                         {idx + 1}
                       </span>
                     )}
@@ -704,7 +703,7 @@ export function TaskDetailModal({
                   <span className="text-[11px] font-medium tracking-tight">
                     {step.label}
                   </span>
-                  <span className="text-[9px] text-slate-400 mt-0.5">
+                  <span className="text-[9px] text-zinc-400 mt-0.5 font-mono tabular-nums">
                     {isCurrent
                       ? task.isBlocked
                         ? "Blocked"
@@ -720,10 +719,10 @@ export function TaskDetailModal({
         </div>
 
         {/* SECTION: Execution Timestamps & Cycle Time */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-950/30 p-3.5 rounded-xl border border-slate-800 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-zinc-950/40 p-3.5 rounded-xl border border-zinc-800/80 text-xs">
           <div>
-            <span className="text-slate-500 block mb-0.5">Created At</span>
-            <span className="text-slate-300 font-medium">
+            <span className="text-zinc-500 block mb-0.5">Created At</span>
+            <span className="text-zinc-300 font-medium tabular-nums">
               {createdDate.toLocaleDateString(undefined, {
                 month: "short",
                 day: "numeric",
@@ -737,8 +736,8 @@ export function TaskDetailModal({
           </div>
 
           <div>
-            <span className="text-slate-500 block mb-0.5">Last Updated</span>
-            <span className="text-slate-300 font-medium">
+            <span className="text-zinc-500 block mb-0.5">Last Updated</span>
+            <span className="text-zinc-300 font-medium tabular-nums">
               {updatedDate.toLocaleDateString(undefined, {
                 month: "short",
                 day: "numeric",
@@ -752,8 +751,8 @@ export function TaskDetailModal({
           </div>
 
           <div>
-            <span className="text-slate-500 block mb-0.5">Cycle Time</span>
-            <span className="text-sky-400 font-semibold font-mono">
+            <span className="text-zinc-500 block mb-0.5">Cycle Time</span>
+            <span className="text-indigo-300 font-semibold font-mono tabular-nums">
               {getElapsedCycleTime()}
             </span>
           </div>
@@ -769,7 +768,7 @@ export function TaskDetailModal({
             task.assignedAt || task.createdAt
           );
           return (
-            <div className="bg-slate-950/60 p-4 rounded-xl border border-indigo-500/30 space-y-3">
+            <div className="bg-zinc-950/70 p-4 rounded-xl border border-indigo-500/25 space-y-3">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-indigo-400" />
@@ -778,12 +777,12 @@ export function TaskDetailModal({
                   </h3>
                 </div>
                 {isDeveloper ? (
-                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 flex items-center gap-1.5">
-                    <Lock className="w-3 h-3 text-slate-400" />
+                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 flex items-center gap-1.5">
+                    <Lock className="w-3 h-3 text-zinc-400" />
                     Read-Only (Manager Assigned)
                   </span>
                 ) : (
-                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/30 text-indigo-300">
+                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300">
                     Project Manager Only
                   </span>
                 )}
@@ -793,7 +792,7 @@ export function TaskDetailModal({
                 <div className={`p-3 rounded-lg border flex flex-wrap items-center justify-between gap-2 text-xs ${timeStatus.badgeClasses}`}>
                   <div className="flex items-center gap-2 flex-wrap">
                     {timeStatus.durationLabel && (
-                      <span className="font-mono font-bold">
+                      <span className="font-mono tabular-nums font-bold">
                         Budget: {timeStatus.durationLabel}
                       </span>
                     )}
@@ -809,13 +808,13 @@ export function TaskDetailModal({
                     )}
                   </div>
                   {timeStatus.remainingLabel && (
-                    <span className="font-mono font-bold px-2 py-0.5 rounded bg-black/25">
+                    <span className="font-mono tabular-nums font-bold px-2 py-0.5 rounded bg-black/30">
                       {timeStatus.remainingLabel}
                     </span>
                   )}
                 </div>
               ) : (
-                <div className="text-xs text-slate-400 italic bg-slate-900/50 p-3 rounded-lg border border-slate-800">
+                <div className="text-xs text-zinc-400 italic bg-zinc-900/50 p-3 rounded-lg border border-zinc-800">
                   No fixed deadline assigned by the Project Manager yet.
                 </div>
               )}
@@ -852,7 +851,7 @@ export function TaskDetailModal({
                         !(parseInt(allocatedHoursInput, 10) > 0)
                       }
                       onClick={handleSaveFixedTime}
-                      className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20 cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-1.5 shadow-[0_0_16px_rgba(99,102,241,0.2)] cursor-pointer"
                     >
                       {isSavingTime ? (
                         <>
@@ -879,7 +878,7 @@ export function TaskDetailModal({
           task.gitRepoLink ||
           task.demoLink ||
           isDeveloper) && (
-          <div className="bg-slate-950/60 p-5 rounded-xl border border-slate-800 space-y-3">
+          <div className="bg-zinc-950/70 p-5 rounded-xl border border-zinc-800/80 space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
@@ -890,12 +889,19 @@ export function TaskDetailModal({
 
               {(task.status === "DONE" || task.status === "IN_REVIEW") ? (
                 <span
-                  className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
+                  className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
                     task.isVerified
-                      ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
-                      : "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                      ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/25"
+                      : "bg-amber-500/10 text-amber-300 border-amber-500/25"
                   }`}
                 >
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      task.isVerified
+                        ? "bg-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.8)]"
+                        : "bg-amber-400 shadow-[0_0_6px_rgba(245,158,11,0.8)]"
+                    }`}
+                  />
                   {task.isVerified ? "Verified by PM" : "Pending PM Verification"}
                 </span>
               ) : (
@@ -914,7 +920,7 @@ export function TaskDetailModal({
                   href={task.gitRepoLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-indigo-300 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-xs font-semibold text-indigo-300 transition-colors"
                 >
                   <GitBranch className="w-3.5 h-3.5 text-indigo-400" />
                   <span>GitHub Repo</span>
@@ -926,7 +932,7 @@ export function TaskDetailModal({
                   href={task.demoLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-emerald-300 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-xs font-semibold text-emerald-300 transition-colors"
                 >
                   <Globe className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Live Demo</span>
@@ -940,7 +946,7 @@ export function TaskDetailModal({
                     setProofTargetStatus(task.status === "IN_REVIEW" ? "IN_REVIEW" : "DONE");
                     setIsProofModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/40 text-xs font-semibold text-emerald-200 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-semibold text-emerald-300 transition-colors cursor-pointer"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>
@@ -951,7 +957,7 @@ export function TaskDetailModal({
                 </button>
               )}
               {task.submittedAt && (
-                <span className="text-[11px] text-slate-400 font-mono">
+                <span className="text-[11px] text-zinc-400 font-mono tabular-nums">
                   Submitted:{" "}
                   {new Date(task.submittedAt).toLocaleString(undefined, {
                     month: "short",
@@ -964,7 +970,7 @@ export function TaskDetailModal({
             </div>
 
             {isManager && task.status === "DONE" && (
-              <div className="flex items-center gap-2.5 pt-2 border-t border-slate-800/80 flex-wrap">
+              <div className="flex items-center gap-2.5 pt-2 border-t border-zinc-800/80 flex-wrap">
                 {!task.isVerified && (
                   <button
                     type="button"
@@ -980,7 +986,7 @@ export function TaskDetailModal({
                   type="button"
                   disabled={isVerifying}
                   onClick={() => handleVerificationAction("REJECT")}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-semibold transition-all cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/25 text-xs font-semibold transition-all cursor-pointer disabled:opacity-50"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Request Revision</span>
@@ -991,7 +997,7 @@ export function TaskDetailModal({
         )}
 
         {/* SECTION: Work Progress & Standup Log (Bottom Box) */}
-        <div className="bg-slate-950/50 p-5 rounded-xl border border-slate-800 space-y-3">
+        <div className="bg-zinc-950/60 p-5 rounded-xl border border-zinc-800/80 space-y-3">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
               <FileText className="w-4 h-4 text-emerald-400" />
@@ -1000,12 +1006,12 @@ export function TaskDetailModal({
               </h3>
             </div>
             {isDeveloper ? (
-              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 flex items-center gap-1">
+              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 flex items-center gap-1">
                 Developer Workspace (Editable)
               </span>
             ) : (
-              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 flex items-center gap-1.5">
-                <Lock className="w-3 h-3 text-slate-400" />
+              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 flex items-center gap-1.5">
+                <Lock className="w-3 h-3 text-zinc-400" />
                 Developer Work Log (Read-Only — Submitted by {task.assignee || "Assignee"})
               </span>
             )}
@@ -1019,11 +1025,11 @@ export function TaskDetailModal({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Log daily work, technical context, latest standup updates, PR links (#104), impediment root causes, or completion notes..."
-                className="w-full px-3.5 py-2.5 rounded-lg border bg-slate-900 border-slate-800 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 resize-none transition-all"
+                className="w-full px-3.5 py-2.5 rounded-lg border bg-zinc-900 border-zinc-800 text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500/60 resize-none transition-all"
               />
 
               <div className="flex items-center justify-between pt-1">
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-zinc-400">
                   Notes persist in SQLite and are accessible for manager inspection and reviews.
                 </span>
                 <div className="flex items-center gap-2">
@@ -1037,7 +1043,7 @@ export function TaskDetailModal({
                     type="button"
                     disabled={isSavingNotes}
                     onClick={handleSaveNotes}
-                    className="px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 transition-all flex items-center gap-1.5 shadow-md shadow-emerald-600/20 active:scale-95"
+                    className="px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 transition-all flex items-center gap-1.5 shadow-[0_0_16px_rgba(16,185,129,0.2)] active:scale-95 cursor-pointer"
                   >
                     {isSavingNotes ? (
                       <>
@@ -1058,12 +1064,12 @@ export function TaskDetailModal({
             /* Project Manager Mode: Read-Only Work Log (No Save Button) */
             <div className="space-y-2">
               {task.progressNotes && task.progressNotes.trim().length > 0 ? (
-                <div className="w-full px-3.5 py-2.5 rounded-lg border bg-slate-900/80 border-slate-800/90 text-xs text-slate-300 font-mono leading-relaxed whitespace-pre-wrap">
+                <div className="w-full px-3.5 py-2.5 rounded-lg border bg-zinc-900/80 border-zinc-800 text-xs text-zinc-300 font-mono leading-relaxed whitespace-pre-wrap">
                   {task.progressNotes}
                 </div>
               ) : (
-                <div className="p-4 rounded-lg bg-slate-900/40 border border-dashed border-slate-800 text-xs text-slate-400 italic flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-slate-500 shrink-0" />
+                <div className="p-4 rounded-lg bg-zinc-900/40 border border-dashed border-zinc-800 text-xs text-zinc-400 italic flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-zinc-500 shrink-0" />
                   <span>No work progress logged by {task.assignee || "Assignee"} yet.</span>
                 </div>
               )}
@@ -1076,10 +1082,10 @@ export function TaskDetailModal({
           <div
             className={`p-5 rounded-xl border space-y-3 transition-all ${
               task.status === "IN_REVIEW"
-                ? "bg-amber-950/20 border-amber-500/40"
+                ? "bg-amber-500/5 border-amber-500/30"
                 : task.status === "DONE"
-                ? "bg-emerald-950/20 border-emerald-500/40"
-                : "bg-slate-950/50 border-slate-800"
+                ? "bg-emerald-500/5 border-emerald-500/30"
+                : "bg-zinc-950/60 border-zinc-800/80"
             }`}
           >
             <div className="flex items-center justify-between flex-wrap gap-2">
@@ -1099,22 +1105,22 @@ export function TaskDetailModal({
               </div>
               <div className="flex items-center gap-2">
                 {task.status === "IN_REVIEW" && (
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25">
                     Ready for Review & Sign-Off
                   </span>
                 )}
                 {task.status === "DONE" && (
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
                     Approved & Verified
                   </span>
                 )}
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/30 text-indigo-300">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300">
                   Project Manager Mode
                 </span>
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-zinc-400">
               Leave engineering review feedback, code review comments, QA sign-off, or acceptance notes when inspecting this task.
             </p>
 
@@ -1123,11 +1129,11 @@ export function TaskDetailModal({
               value={managerReviewInput}
               onChange={(e) => setManagerReviewInput(e.target.value)}
               placeholder="e.g., Code reviewed and verified against requirements. PR #114 merged cleanly. Verified in staging environment. Approved for production..."
-              className="w-full px-3.5 py-2.5 rounded-lg border bg-slate-900 border-slate-700/80 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 resize-none transition-all"
+              className="w-full px-3.5 py-2.5 rounded-lg border bg-zinc-900 border-zinc-800 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60 resize-none transition-all"
             />
 
             <div className="flex items-center justify-between pt-1">
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] text-zinc-500">
                 Feedback persists in SQLite and is visible to the assigned developer.
               </span>
               <div className="flex items-center gap-2">
@@ -1141,7 +1147,7 @@ export function TaskDetailModal({
                   type="button"
                   disabled={isSavingReview}
                   onClick={handleSaveReview}
-                  className="px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20 active:scale-95"
+                  className="px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 transition-all flex items-center gap-1.5 shadow-[0_0_16px_rgba(99,102,241,0.2)] active:scale-95 cursor-pointer"
                 >
                   {isSavingReview ? (
                     <>
@@ -1162,7 +1168,7 @@ export function TaskDetailModal({
 
         {/* SECTION: Manager Review Note (Developer View - Read-Only) */}
         {isDeveloper && task.managerReview && task.managerReview.trim().length > 0 && (
-          <div className="bg-indigo-950/20 border border-indigo-500/30 p-4 rounded-xl space-y-2">
+          <div className="bg-indigo-500/5 border border-indigo-500/25 p-4 rounded-xl space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-indigo-400" />
@@ -1170,11 +1176,11 @@ export function TaskDetailModal({
                   Manager Review / Approval Feedback
                 </h3>
               </div>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
                 Project Manager Sign-Off
               </span>
             </div>
-            <div className="text-xs text-indigo-200 font-mono leading-relaxed bg-slate-900/60 p-3 rounded-lg border border-indigo-500/20 whitespace-pre-wrap">
+            <div className="text-xs text-indigo-200 font-mono leading-relaxed bg-zinc-900/70 p-3 rounded-lg border border-indigo-500/20 whitespace-pre-wrap">
               {task.managerReview}
             </div>
           </div>
