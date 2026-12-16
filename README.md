@@ -1,6 +1,6 @@
 # DevPulse SEPM — Agile Project Management & Developer Accountability Suite
 
-**DevPulse** is a full-stack Software Engineering and Project Management (SEPM) web application designed to enforce structured project governance, strict time-bound task delegation, and verifiable developer proof-of-work.
+**DevPulse** is a full-stack Software Engineering and Project Management (SEPM) web application designed to enforce structured project governance, strict time-bound task delegation, and verifiable developer proof of work.
 
 ---
 
